@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITIKHU LEARNING PORTAL</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Crisp Mathematical Typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dynamic Animated Background Orbs -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="glass-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Return to Home">
+        <div class="brand-logo">S</div>
+        <div class="brand-text">
+          <h1>SITIKHU LEARNING PORTAL</h1>
+          <span>Mathematics &bull; Psychology &bull; Philosophy</span>
+        </div>
+      </div>
+
+      <!-- Multi-Design Theme Switcher -->
+      <div class="theme-switcher" role="group" aria-label="Theme Selector">
+        <span class="theme-label">Theme:</span>
+        <button class="theme-dot active" data-set-theme="nebula" title="Cosmic Nebula"></button>
+        <button class="theme-dot" data-set-theme="aurora" title="Aurora Frost"></button>
+        <button class="theme-dot" data-set-theme="sunset" title="Royal Sunset"></button>
+        <button class="theme-dot" data-set-theme="crystal" title="Crystal Light"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Dynamic Breadcrumb & Back Navigation -->
+    <nav class="nav-bar hidden" id="navBar" aria-label="Breadcrumb">
+      <button class="glass-btn back-btn" id="backBtn">&larr; Back</button>
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+    </nav>
+
+    <!-- Dynamic View Mount Point -->
+    <section id="appView" class="app-view" aria-live="polite"></section>
+  </main>
+
+  <footer class="glass-footer">
+    <p>&copy; <span id="year"></span> <strong>SITIKHU LEARNING PORTAL</strong> &mdash; Crafted for Clarity, Logic &amp; Wisdom.</p>
+  </footer>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
