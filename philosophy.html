@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore philosophy, ethics, logic, knowledge, reality, consciousness, mathematics, and the questions that shape human life in English and Nepali.">
+  <title>Philosophy | Question Everything · दर्शनशास्त्र</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #182235;
+      --muted: #5a677e;
+      --line: rgba(34, 53, 84, 0.12);
+      --primary: #5548d9;
+      --primary-2: #8277ff;
+      --accent: #0f9d80;
+      --soft: #eeedff;
+      --soft-accent: rgba(15, 157, 128, 0.1);
+      --danger: #d9485f;
+      --shadow: 0 18px 50px rgba(31, 45, 78, 0.08);
+      --radius: 22px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: rgba(26, 34, 52, 0.9);
+      --surface-solid: #1a2234;
+      --text: #edf1fb;
+      --muted: #a6b2c7;
+      --line: rgba(220, 230, 255, 0.12);
+      --primary: #a69cff;
+      --primary-2: #7165ed;
+      --accent: #56d6b7;
+      --soft: rgba(126, 112, 255, 0.16);
+      --soft-accent: rgba(86, 214, 183, 0.14);
+      --danger: #ff7a8f;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Devanagari', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(130, 119, 255, 0.15), transparent 32rem),
+        radial-gradient(circle at 92% 24%, rgba(17, 168, 138, 0.11), transparent 30rem),
+        var(--bg);
+      line-height: 1.66;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body[data-lang="ne"] { line-height: 1.8; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 100; transition: width 0.1s linear;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: auto; padding: 12px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(135deg, #5145d7, #13b294);
+      box-shadow: 0 8px 20px rgba(85, 72, 217, 0.25); font-size: 1.15rem;
+    }
+    .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { color: var(--muted); font-size: 0.88rem; font-weight: 600; padding: 8px 11px; border-radius: 10px; white-space: nowrap; transition: 0.2s; }
+    .nav a:hover { color: var(--primary); background: var(--soft); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--line); background: var(--surface);
+      border-radius: 12px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); font-size: 0.8rem;
+      font-weight: 700; padding: 5px 10px; border-radius: 9px; transition: 0.2s;
+    }
+    .lang-switch button.active { background: var(--primary); color: #fff; }
+    .theme-btn {
+      border: 1px solid var(--line); color: var(--text); background: var(--surface);
+      border-radius: 12px; padding: 7px 11px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px; margin: 0 auto; padding: 68px 24px 36px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
+    }
+    .eyebrow {
+      color: var(--primary); text-transform: uppercase; letter-spacing: 1.8px;
+      font-weight: 800; font-size: 0.76rem; display: inline-block;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.8rem); line-height: 1.08;
+      letter-spacing: -2px; margin: 12px 0 18px; max-width: 780px;
+    }
+    body[data-lang="ne"] h1 { letter-spacing: -0.5px; line-height: 1.2; font-size: clamp(2.1rem, 4.4vw, 3.8rem); }
+    .gradient-text {
+      background: linear-gradient(100deg, var(--primary), var(--accent));
+      background-clip: text; -webkit-background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 660px; color: var(--muted); font-size: 1.06rem; margin: 0 0 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .progress-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      border-radius: 999px; background: var(--soft-accent); color: var(--accent);
+      font-size: 0.82rem; font-weight: 700; border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 13px; padding: 11px 18px; font-weight: 700;
+      font-size: 0.92rem; transition: transform 0.2s, opacity 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #574bdc, #8176ff); box-shadow: 0 10px 25px rgba(85, 72, 217, 0.23); }
+    .btn-secondary { color: var(--text); border: 1px solid var(--line); background: var(--surface); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* Hero Question Panel */
+    .hero-panel {
+      border: 1px solid var(--line); border-radius: 26px; padding: 26px;
+      background: var(--surface); box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .hero-panel:before {
+      content: "?"; position: absolute; right: 12px; top: -38px; font-size: 13rem;
+      line-height: 1; font-weight: 900; color: var(--primary); opacity: 0.06; pointer-events: none;
+    }
+    .panel-label { color: var(--accent); font-size: 0.75rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .hero-panel h2 { font-size: 1.32rem; line-height: 1.38; margin: 10px 0 12px; position: relative; }
+    .stance-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+    .stance-btn {
+      flex: 1; min-width: 85px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
+      font-size: 0.82rem; font-weight: 650; transition: 0.2s;
+    }
+    .stance-btn:hover, .stance-btn.active { border-color: var(--primary); background: var(--soft); color: var(--primary); }
+    .socratic-reply {
+      display: none; margin: 12px 0; padding: 12px 14px; border-radius: 12px;
+      background: var(--soft); border-left: 3px solid var(--primary); font-size: 0.88rem; color: var(--text);
+    }
+    .socratic-reply.show { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Main Layout */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 24px 80px; }
+    .section-heading { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin: 56px 0 22px; flex-wrap: wrap; }
+    .section-heading h2 { margin: 4px 0 0; font-size: clamp(1.6rem, 2.8vw, 2.25rem); letter-spacing: -0.8px; }
+    .section-heading p { max-width: 640px; color: var(--muted); margin: 6px 0 0; font-size: 0.96rem; }
+
+    /* Search & Filter */
+    .filter-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+    .search-box { flex: 1; min-width: 240px; position: relative; }
+    .search-box input {
+      width: 100%; border: 1px solid var(--line); outline: none; border-radius: 14px;
+      padding: 13px 16px 13px 42px; background: var(--surface); color: var(--text);
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--soft); }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 8px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 650; transition: 0.2s;
+    }
+    .pill:hover, .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .count { color: var(--muted); font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+
+    /* 15 Category Grid */
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .category-card {
+      display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line);
+      background: var(--surface); border-radius: var(--radius); padding: 21px;
+      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .category-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--primary) 50%, var(--line)); }
+    .category-card.explored { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .card-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .card-icon {
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; display: grid;
+      place-items: center; background: var(--soft); font-size: 1.35rem;
+    }
+    .card-title-wrap { flex: 1; }
+    .category-card h3 { font-size: 1.04rem; margin: 0; line-height: 1.32; }
+    .explored-badge {
+      display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700;
+      color: var(--accent); background: var(--soft-accent); padding: 2px 8px; border-radius: 999px;
+    }
+    .category-card p { color: var(--muted); font-size: 0.89rem; margin: 6px 0 14px; }
+    .topic-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .topic-list li {
+      background: color-mix(in srgb, var(--surface-solid) 78%, var(--soft));
+      border: 1px solid var(--line); color: var(--muted); padding: 3px 9px;
+      border-radius: 999px; font-size: 0.75rem;
+    }
+    .card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .card-link { color: var(--primary); font-size: 0.85rem; font-weight: 800; }
+
+    /* Modal Deep Dive */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 15, 28, 0.65); backdrop-filter: blur(6px);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal {
+      width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface-solid); border: 1px solid var(--line); border-radius: 26px;
+      padding: 28px; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35); position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); font-size: 1.2rem; display: grid; place-items: center;
+    }
+    .modal-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .modal-section h4 { margin: 0 0 8px; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); }
+    .callout {
+      padding: 14px 16px; border-radius: 14px; background: var(--soft);
+      border-left: 4px solid var(--primary); font-size: 0.94rem;
+    }
+
+    /* Panels, Grids, Tables */
+    .content-panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* History Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    th { color: var(--primary); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+
+    /* Belief Cards */
+    .question-card {
+      padding: 22px; border-radius: 20px; background: var(--surface);
+      border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .question-card h3 { margin: 8px 0 10px; font-size: 1.18rem; line-height: 1.38; }
+    .question-card p { color: var(--muted); margin: 0 0 14px; font-size: 0.92rem; }
+    .answer-box {
+      display: none; padding: 14px; margin-top: 12px; background: var(--soft);
+      border: 1px solid var(--line); border-radius: 13px; color: var(--text); font-size: 0.9rem;
+    }
+    .answer-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Thought Experiment Lab */
+    .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .lab-tab {
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); font-weight: 650; font-size: 0.85rem;
+    }
+    .lab-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .lab-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .lab-choice {
+      text-align: left; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
+      transition: 0.2s; font-weight: 600; font-size: 0.92rem;
+    }
+    .lab-choice:hover, .lab-choice.selected { border-color: var(--primary); background: var(--soft); }
+
+    /* Quiz & Fallacy */
+    .quiz-options { display: grid; gap: 9px; margin: 14px 0; }
+    .quiz-options button {
+      text-align: left; padding: 12px 14px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--surface-solid); color: var(--text); font-weight: 600; transition: 0.2s;
+    }
+    .quiz-options button:hover:not(:disabled) { border-color: var(--primary); background: var(--soft); }
+    .quiz-options button.correct { border-color: var(--accent); background: var(--soft-accent); color: var(--accent); }
+    .quiz-options button.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+
+    /* Steps & Argument Builder */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
+    .step {
+      position: relative; padding: 18px 18px 18px 58px; border: 1px solid var(--line);
+      border-radius: 16px; background: var(--surface);
+    }
+    .step:before {
+      counter-increment: step; content: counter(step); position: absolute; left: 16px; top: 18px;
+      width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+      color: #fff; font-weight: 800; background: var(--primary);
+    }
+    .step strong { display: block; margin-bottom: 4px; font-size: 0.96rem; }
+    .step span { color: var(--muted); font-size: 0.88rem; }
+
+    .journal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .journal-grid textarea {
+      width: 100%; min-height: 86px; resize: vertical; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface-solid); color: var(--text); font-size: 0.9rem;
+    }
+    .journal-grid textarea:focus { outline: none; border-color: var(--primary); }
+
+    .no-results { display: none; padding: 28px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: 16px; margin-top: 14px; }
+    .tiny-note { color: var(--muted); font-size: 0.82rem; }
+    .footer { border-top: 1px solid var(--line); padding: 34px 24px; text-align: center; color: var(--muted); margin-top: 50px; }
+    .footer strong { color: var(--text); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .category-grid, .three-col, .steps { grid-template-columns: repeat(2, 1fr); }
+      .nav { order: 3; width: 100%; margin: 6px 0 0; }
+      .topbar-inner { flex-wrap: wrap; }
+      .controls { margin-left: auto; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner, .hero, .wrap { padding-left: 16px; padding-right: 16px; }
+      .category-grid, .two-col, .three-col, .steps, .lab-choices, .journal-grid { grid-template-columns: 1fr; }
+      .content-panel, .modal { padding: 18px; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">Φ</span>
+        <span data-i18n="brand">PHILOSOPHY</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">← Portal</a>
+        <a href="#explore" data-i18n="nav_explore">15 Fields</a>
+        <a href="#history" data-i18n="nav_history">History</a>
+        <a href="#questions" data-i18n="nav_beliefs">Beliefs</a>
+        <a href="#thought-lab" data-i18n="nav_lab">Thought Lab</a>
+        <a href="#activities" data-i18n="nav_activities">Activities</a>
+        <a href="#method" data-i18n="nav_method">Method</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="langEn" class="active">EN</button>
+          <button type="button" id="langNe">नेपाली</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">A journey into wisdom and reason</span>
+        <h1>
+          <span data-i18n="hero_title_1">Don't just accept.</span><br>
+          <span class="gradient-text" data-i18n="hero_title_2">Question everything.</span>
+        </h1>
+        <p data-i18n="hero_desc">Explore the big questions of existence, knowledge, morality, society, and the universe. Philosophy is not merely the study of famous thinkers; it is the active practice of examining ideas and learning how to think for yourself.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explore"><span data-i18n="hero_cta_1">Explore 15 Fields</span> →</a>
+          <a class="btn btn-secondary" href="#thought-lab" data-i18n="hero_cta_2">Try Thought Lab</a>
+          <span class="progress-pill" id="exploredCounter">✓ 0 / 15 Explored</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Question of the day">
+        <div class="panel-label" data-i18n="qod_label">Socratic Question of the Day</div>
+        <h2 id="dailyQuestion"></h2>
+        <p class="tiny-note" style="margin:0 0 8px" data-i18n="qod_prompt">Take a stance to receive a Socratic counter-question:</p>
+        <div class="stance-row" id="stanceRow">
+          <button type="button" class="stance-btn" data-stance="yes" data-i18n="stance_yes">Yes</button>
+          <button type="button" class="stance-btn" data-stance="no" data-i18n="stance_no">No</button>
+          <button type="button" class="stance-btn" data-stance="depends" data-i18n="stance_depends">It depends</button>
+        </div>
+        <div class="socratic-reply" id="socraticReply"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" type="button" id="nextQuestion" data-i18n="qod_next">Another question ↻</button>
+          <span class="tiny-note" id="qodIndex">1 / 6</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="wrap">
+      <!-- 15 FIELDS OF PHILOSOPHY -->
+      <section id="explore">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="explore_eyebrow">The complete map of philosophy</span>
+            <h2 data-i18n="explore_title">Explore 15 Fields of Philosophy</h2>
+            <p data-i18n="explore_desc">Click any field to open its interactive deep-dive guide with core questions, key topics, notable thinkers, and real-life reflections.</p>
+          </div>
+          <span class="count" id="resultCount"></span>
+        </div>
+
+        <div class="filter-bar">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="topicSearch" type="search" placeholder="Search philosophy topics, thinkers, or fields..." aria-label="Search philosophy topics">
+          </label>
+          <div class="pill-group" id="categoryFilters">
+            <button type="button" class="pill active" data-cat="all" data-i18n="cat_all">All (15)</button>
+            <button type="button" class="pill" data-cat="core" data-i18n="cat_core">Core</button>
+            <button type="button" class="pill" data-cat="mind" data-i18n="cat_mind">Mind & Life</button>
+            <button type="button" class="pill" data-cat="society" data-i18n="cat_society">Society & Art</button>
+            <button type="button" class="pill" data-cat="science" data-i18n="cat_science">Science & Math</button>
+            <button type="button" class="pill" data-cat="traditions" data-i18n="cat_traditions">Traditions & Practice</button>
+          </div>
+        </div>
+
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="no-results" id="noResults" data-i18n="no_results">No matching fields found. Try another keyword such as "ethics", "truth", or "दर्शन".</div>
+      </section>
+
+      <!-- HISTORY TIMELINE -->
+      <section id="history">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="history_eyebrow">Ideas through time</span>
+            <h2 data-i18n="history_title">A Map of Philosophical History</h2>
+            <p data-i18n="history_desc">Trace how human reasoning evolved across Western, South Asian, East Asian, and Islamic intellectual traditions.</p>
+          </div>
+          <div class="pill-group" id="historyFilters">
+            <button type="button" class="pill active" data-trad="all" data-i18n="hist_all">All</button>
+            <button type="button" class="pill" data-trad="western" data-i18n="hist_western">Western</button>
+            <button type="button" class="pill" data-trad="eastern" data-i18n="hist_eastern">Eastern</button>
+            <button type="button" class="pill" data-trad="islamic" data-i18n="hist_islamic">Islamic</button>
+          </div>
+        </div>
+        <div class="content-panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_period">Period / Tradition</th>
+                <th data-i18n="th_thinkers">Key Thinkers</th>
+                <th data-i18n="th_focus">Central Philosophical Focus</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHALLENGE YOUR BELIEFS -->
+      <section id="questions">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="beliefs_eyebrow">Challenge everyday assumptions</span>
+            <h2 data-i18n="beliefs_title">Common Beliefs Deserve Examination</h2>
+            <p data-i18n="beliefs_desc">These are starting points for honest inquiry, not claims that one fixed answer is already settled.</p>
+          </div>
+        </div>
+        <div class="two-col" id="beliefsGrid"></div>
+      </section>
+
+      <!-- INTERACTIVE THOUGHT EXPERIMENT LAB -->
+      <section id="thought-lab">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="lab_eyebrow">Imagination as a philosophical tool</span>
+            <h2 data-i18n="lab_title">Interactive Thought Experiments Lab</h2>
+            <p data-i18n="lab_desc">Select a classic thought experiment, make your choice, and discover the philosophical reasoning behind your intuition.</p>
+          </div>
+        </div>
+        <div class="content-panel">
+          <div class="lab-tabs" id="labTabs"></div>
+          <div id="labContent"></div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE THINKING CORNER -->
+      <section id="activities">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="act_eyebrow">Practice philosophical thinking</span>
+            <h2 data-i18n="act_title">Interactive Thinking Corner</h2>
+            <p data-i18n="act_desc">Test your knowledge, analyze moral dilemmas through three ethical lenses, and spot logical fallacies.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Multi-Question Philosophy Quiz -->
+          <article class="content-panel">
+            <div class="panel-label" data-i18n="quiz_label">Philosophy Mastery Quiz</div>
+            <div class="quiz-meta" style="margin-top:8px;">
+              <span id="quizProgress"></span>
+              <span id="quizScore"></span>
+            </div>
+            <h3 id="quizQuestion" style="margin:6px 0 12px; font-size:1.15rem;"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="answer-box" id="quizFeedback"></div>
+            <div style="margin-top:14px; display:flex; gap:10px;">
+              <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn" style="display:none;" data-i18n="quiz_next">Next Question →</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="quizRestartBtn" style="display:none;" data-i18n="quiz_restart">Restart Quiz ↻</button>
+            </div>
+          </article>
+
+          <!-- Ethical Dilemma + Fallacy Spotter -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <article class="content-panel">
+              <div class="panel-label" data-i18n="dilemma_label">Ethical Dilemma Lens</div>
+              <h3 style="margin:8px 0" data-i18n="dilemma_title">The Honest Mistake</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin:0 0 12px" data-i18n="dilemma_text">A student notices that a teacher accidentally awarded extra marks. Results are already submitted. Should the student report the mistake even if it lowers their grade?</p>
+              <div class="pill-group" id="lensButtons">
+                <button type="button" class="pill active" data-lens="util" data-i18n="lens_util">Utilitarianism</button>
+                <button type="button" class="pill" data-lens="deon" data-i18n="lens_deon">Deontology (Duty)</button>
+                <button type="button" class="pill" data-lens="virtue" data-i18n="lens_virtue">Virtue Ethics</button>
+              </div>
+              <div class="answer-box show" id="lensOutput" style="margin-top:12px;"></div>
+            </article>
+
+            <article class="content-panel">
+              <div class="panel-label" data-i18n="fallacy_label">Spot the Logical Fallacy</div>
+              <p id="fallacyQuote" style="font-style:italic; margin:8px 0 12px; font-size:0.96rem;"></p>
+              <div class="pill-group" id="fallacyOptions"></div>
+              <div class="answer-box" id="fallacyFeedback"></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="nextFallacyBtn" style="margin-top:12px;" data-i18n="fallacy_next">Next Example ↻</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHOD & PERSONAL INQUIRY WORKBENCH -->
+      <section id="method">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="method_eyebrow">A method for inquiry</span>
+            <h2 data-i18n="method_title">How to Examine a Philosophical Question</h2>
+            <p data-i18n="method_desc">Follow this 6-step framework to analyze arguments, prepare debates, or test your own beliefs.</p>
+          </div>
+        </div>
+        <div class="steps" id="stepsGrid"></div>
+
+        <div class="content-panel" style="margin-top:20px;">
+          <div class="panel-label" data-i18n="journal_label">Personal Inquiry Workbench (Saved in your browser)</div>
+          <h3 style="margin:6px 0 4px;" data-i18n="journal_title">Test One of Your Own Beliefs</h3>
+          <p class="tiny-note" style="margin:0" data-i18n="journal_desc">Write a belief you hold, the best reason supporting it, and the strongest argument someone who disagrees might give.</p>
+          <div class="journal-grid">
+            <textarea id="jBelief" placeholder="Belief or question..."></textarea>
+            <textarea id="jCounter" placeholder="Strongest counterargument or doubt..."></textarea>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="tiny-note" id="journalStatus"></span>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearJournal" data-i18n="journal_clear">Clear Notes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING QUOTE -->
+      <section>
+        <div class="content-panel" style="text-align:center; padding:36px 24px; margin-top:52px;">
+          <span class="eyebrow" data-i18n="quote_eyebrow">The spirit of philosophy</span>
+          <h2 style="font-size:clamp(1.6rem,3.6vw,2.5rem); margin:12px auto; max-width:820px; line-height:1.25;" data-i18n="quote_text">“Don't tell people what to think; teach them how to think.”</h2>
+          <p style="color:var(--muted); max-width:700px; margin:12px auto 0;" data-i18n="quote_desc">Questioning is not rejecting everything. It is the disciplined habit of asking for reasons, examining evidence, listening carefully, and remaining willing to revise one's views.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong data-i18n="footer_brand">PHILOSOPHY · QUESTION EVERYTHING</strong><br>
+    <span data-i18n="footer_sub">Think deeply. Reason carefully. Stay curious.</span><br>
+    <span class="tiny-note">© <span id="year"></span> Sitikhu Learning Studio</span>
+  </footer>
+
+  <!-- DEEP DIVE MODAL -->
+  <div class="modal-backdrop" id="fieldModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================
+       1. UI TRANSLATIONS
+    ======================== */
+    const UI = {
+      en: {
+        brand: "PHILOSOPHY",
+        nav_explore: "15 Fields", nav_history: "History", nav_beliefs: "Beliefs",
+        nav_lab: "Thought Lab", nav_activities: "Activities", nav_method: "Method",
+        hero_eyebrow: "A journey into wisdom and reason",
+        hero_title_1: "Don't just accept.", hero_title_2: "Question everything.",
+        hero_desc: "Explore the big questions of existence, knowledge, morality, society, and the universe. Philosophy is not merely the study of famous thinkers; it is the active practice of examining ideas and learning how to think for yourself.",
+        hero_cta_1: "Explore 15 Fields", hero_cta_2: "Try Thought Lab",
+        qod_label: "Socratic Question of the Day",
+        qod_prompt: "Take a stance to receive a Socratic counter-question:",
+        stance_yes: "Yes", stance_no: "No", stance_depends: "It depends",
+        qod_next: "Another question ↻",
+        explore_eyebrow: "The complete map of philosophy",
+        explore_title: "Explore 15 Fields of Philosophy",
+        explore_desc: "Click any field to open its interactive deep-dive guide with core questions, key topics, notable thinkers, and real-life reflections.",
+        search_placeholder: "Search philosophy topics, thinkers, or fields...",
+        cat_all: "All (15)", cat_core: "Core", cat_mind: "Mind & Life",
+        cat_society: "Society & Art", cat_science: "Science & Math", cat_traditions: "Traditions & Practice",
+        no_results: "No matching fields found. Try another keyword such as \"ethics\", \"truth\", or \"logic\".",
+        explore_btn: "Deep dive →", explored_label: "Explored",
+        mark_explored: "Mark as Explored", marked_explored: "✓ Explored",
+        modal_core_q: "Central Question", modal_topics: "Key Topics to Study",
+        modal_thinkers: "Notable Thinkers & Traditions", modal_reflect: "Real-World Reflection",
+        history_eyebrow: "Ideas through time", history_title: "A Map of Philosophical History",
+        history_desc: "Trace how human reasoning evolved across Western, South Asian, East Asian, and Islamic intellectual traditions.",
+        hist_all: "All", hist_western: "Western", hist_eastern: "Eastern", hist_islamic: "Islamic",
+        th_period: "Period / Tradition", th_thinkers: "Key Thinkers", th_focus: "Central Philosophical Focus",
+        beliefs_eyebrow: "Challenge everyday assumptions", beliefs_title: "Common Beliefs Deserve Examination",
+        beliefs_desc: "These are starting points for honest inquiry, not claims that one fixed answer is already settled.",
+        examine_btn: "Examine the question", hide_btn: "Hide perspective",
+        lab_eyebrow: "Imagination as a philosophical tool", lab_title: "Interactive Thought Experiments Lab",
+        lab_desc: "Select a classic thought experiment, make your choice, and discover the philosophical reasoning behind your intuition.",
+        act_eyebrow: "Practice philosophical thinking", act_title: "Interactive Thinking Corner",
+        act_desc: "Test your knowledge, analyze moral dilemmas through three ethical lenses, and spot logical fallacies.",
+        quiz_label: "Philosophy Mastery Quiz", quiz_next: "Next Question →", quiz_restart: "Restart Quiz ↻",
+        dilemma_label: "Ethical Dilemma Lens", dilemma_title: "The Honest Mistake",
+        dilemma_text: "A student notices that a teacher accidentally awarded extra marks. Results are already submitted. Should the student report the mistake even if it lowers their grade?",
+        lens_util: "Utilitarianism", lens_deon: "Deontology (Duty)", lens_virtue: "Virtue Ethics",
+        fallacy_label: "Spot the Logical Fallacy", fallacy_next: "Next Example ↻",
+        method_eyebrow: "A method for inquiry", method_title: "How to Examine a Philosophical Question",
+        method_desc: "Follow this 6-step framework to analyze arguments, prepare debates, or test your own beliefs.",
+        journal_label: "Personal Inquiry Workbench (Saved in your browser)",
+        journal_title: "Test One of Your Own Beliefs",
+        journal_desc: "Write a belief you hold, and the strongest argument someone who disagrees might give.",
+        j_belief_ph: "Write a belief or question you want to examine...",
+        j_counter_ph: "What is the strongest counterargument or doubt against it?",
+        journal_clear: "Clear Notes", journal_saved: "Saved locally ✓",
+        quote_eyebrow: "The spirit of philosophy",
+        quote_text: "“Don't tell people what to think; teach them how to think.”",
+        quote_desc: "Questioning is not rejecting everything. It is the disciplined habit of asking for reasons, examining evidence, listening carefully, and remaining willing to revise one's views.",
+        footer_brand: "PHILOSOPHY · QUESTION EVERYTHING",
+        footer_sub: "Think deeply. Reason carefully. Stay curious."
+      },
+      ne: {
+        brand: "दर्शनशास्त्र",
+        nav_explore: "१५ क्षेत्रहरू", nav_history: "इतिहास", nav_beliefs: "मान्यताहरू",
+        nav_lab: "विचार प्रयोगशाला", nav_activities: "अभ्यास", nav_method: "विधि",
+        hero_eyebrow: "विवेक र तर्कको यात्रा",
+        hero_title_1: "केवल स्वीकार नगर्नुहोस्।", hero_title_2: "हरेक कुरामा प्रश्न गर्नुहोस्।",
+        hero_desc: "अस्तित्व, ज्ञान, नैतिकता, समाज र ब्रह्माण्डका ठूला प्रश्नहरूको खोजी गर्नुहोस्। दर्शनशास्त्र प्रसिद्ध चिन्तकहरूको अध्ययन मात्र होइन; यो विचारहरूको परीक्षण गर्ने र आफैँ सोच्न सिक्ने सक्रिय अभ्यास हो।",
+        hero_cta_1: "१५ क्षेत्र अन्वेषण गर्नुहोस्", hero_cta_2: "विचार प्रयोगशाला",
+        qod_label: "आजको सुकराती प्रश्न",
+        qod_prompt: "आफ्नो धारणा छान्नुहोस् र सुकराती प्रतिप्रश्न पाउनुहोस्:",
+        stance_yes: "हो", stance_no: "होइन", stance_depends: "अवस्थामा भर पर्छ",
+        qod_next: "अर्को प्रश्न ↻",
+        explore_eyebrow: "दर्शनशास्त्रको सम्पूर्ण नक्सा",
+        explore_title: "दर्शनशास्त्रका १५ क्षेत्रहरू अन्वेषण गर्नुहोस्",
+        explore_desc: "मुख्य प्रश्न, विषयहरू, प्रसिद्ध चिन्तक र व्यावहारिक चिन्तन पढ्न कुनै पनि क्षेत्रमा क्लिक गर्नुहोस्।",
+        search_placeholder: "दर्शनशास्त्रका विषय, चिन्तक वा क्षेत्र खोज्नुहोस्...",
+        cat_all: "सबै (१५)", cat_core: "आधारभूत", cat_mind: "मन र जीवन",
+        cat_society: "समाज र कला", cat_science: "विज्ञान र गणित", cat_traditions: "परम्परा र अभ्यास",
+        no_results: "कुनै मिल्दो क्षेत्र भेटिएन। \"नीतिशास्त्र\", \"सत्य\", वा \"तर्क\" जस्ता शब्द खोज्नुहोस्।",
+        explore_btn: "गहिरो अध्ययन →", explored_label: "अध्ययन गरियो",
+        mark_explored: "अध्ययन गरिएको चिन्ह लगाउनुहोस्", marked_explored: "✓ अध्ययन गरियो",
+        modal_core_q: "केन्द्रीय प्रश्न", modal_topics: "अध्ययनका मुख्य विषयहरू",
+        modal_thinkers: "प्रमुख चिन्तक र परम्पराहरू", modal_reflect: "व्यावहारिक चिन्तन",
+        history_eyebrow: "समयसँगै विचारको विकास", history_title: "दार्शनिक इतिहासको संक्षिप्त नक्सा",
+        history_desc: "पाश्चात्य, दक्षिण एसियाली, पूर्वी एसियाली र इस्लामिक बौद्धिक परम्परामा मानव चिन्तन कसरी विकास भयो हेर्नुहोस्।",
+        hist_all: "सबै", hist_western: "पाश्चात्य", hist_eastern: "पूर्वीय", hist_islamic: "इस्लामिक",
+        th_period: "कालखण्ड / परम्परा", th_thinkers: "प्रमुख चिन्तकहरू", th_focus: "मुख्य दार्शनिक विषयवस्तु",
+        beliefs_eyebrow: "दैनिक मान्यताहरूको परीक्षण", beliefs_title: "सामान्य मान्यताहरूमा गहिरो चिन्तन आवश्यक छ",
+        beliefs_desc: "यी इमानदार खोजका सुरुवाती बिन्दु हुन्, कुनै एउटै निश्चित उत्तर लाद्ने दाबी होइनन्।",
+        examine_btn: "प्रश्नको परीक्षण गर्नुहोस्", hide_btn: "दृष्टिकोण लुकाउनुहोस्",
+        lab_eyebrow: "कल्पनाको दार्शनिक प्रयोग", lab_title: "अन्तरक्रियात्मक विचार प्रयोगशाला",
+        lab_desc: "कुनै प्रसिद्ध विचार प्रयोग छान्नुहोस्, आफ्नो निर्णय लिनुहोस्, र तपाईंको सोच पछाडिको दर्शन बुझ्नुहोस्।",
+        act_eyebrow: "दार्शनिक चिन्तनको अभ्यास", act_title: "अन्तरक्रियात्मक चिन्तन कुना",
+        act_desc: "आफ्नो ज्ञान जाँच्नुहोस्, नैतिक दुविधालाई तीन दृष्टिकोणबाट हेर्नुहोस्, र तार्किक त्रुटि पत्ता लगाउनुहोस्।",
+        quiz_label: "दर्शनशास्त्र ज्ञान परीक्षण", quiz_next: "अर्को प्रश्न →", quiz_restart: "फेरि सुरु गर्नुहोस् ↻",
+        dilemma_label: "नैतिक दुविधाको विश्लेषण", dilemma_title: "इमानदार गल्ती",
+        dilemma_text: "एक विद्यार्थीले शिक्षकले गल्तीले बढी अंक दिएको थाहा पाउँछ। नतिजा पहिले नै बुझाइसकिएको छ। के विद्यार्थीले आफ्नो ग्रेड घट्ने भए पनि गल्ती बताउनु पर्छ?",
+        lens_util: "उपयोगितावाद", lens_deon: "कर्तव्यशास्त्र", lens_virtue: "सद्गुण नीतिशास्त्र",
+        fallacy_label: "तार्किक त्रुटि (Fallacy) पत्ता लगाउनुहोस्", fallacy_next: "अर्को उदाहरण ↻",
+        method_eyebrow: "अन्वेषणको विधि", method_title: "दार्शनिक प्रश्नको परीक्षण कसरी गर्ने?",
+        method_desc: "तर्क विश्लेषण गर्न, बहस तयार पार्न वा आफ्ना मान्यता जाँच्न यो ६-चरणको ढाँचा प्रयोग गर्नुहोस्।",
+        journal_label: "व्यक्तिगत चिन्तन कार्यशाला (ब्राउजरमा सुरक्षित रहन्छ)",
+        journal_title: "आफ्नो कुनै एक मान्यताको परीक्षण गर्नुहोस्",
+        journal_desc: "तपाईंले मान्ने एउटा विश्वास लेख्नुहोस्, र असहमत हुने व्यक्तिले दिन सक्ने सबैभन्दा बलियो तर्क लेख्नुहोस्।",
+        j_belief_ph: "परीक्षण गर्न चाहेको मान्यता वा प्रश्न लेख्नुहोस्...",
+        j_counter_ph: "यसको विरुद्धमा सबैभन्दा बलियो प्रति-तर्क वा शंका के हुन सक्छ?",
+        journal_clear: "नोट मेटाउनुहोस्", journal_saved: "सुरक्षित गरियो ✓",
+        quote_eyebrow: "दर्शनशास्त्रको मर्म",
+        quote_text: "“मानिसलाई के सोच्ने भनेर नसिकाउनुहोस्; कसरी सोच्ने भनेर सिकाउनुहोस्।”",
+        quote_desc: "प्रश्न गर्नु भनेको सबै कुरा अस्वीकार गर्नु होइन। यो कारण खोज्ने, प्रमाण जाँच्ने, ध्यानपूर्वक सुन्ने र आवश्यक पर्दा आफ्नो विचार सुधार्न तयार रहने अनुशासित बानी हो।",
+        footer_brand: "दर्शनशास्त्र · हरेक कुरामा प्रश्न गर्नुहोस्",
+        footer_sub: "गहिरो सोच्नुहोस्। विवेकपूर्ण तर्क गर्नुहोस्। जिज्ञासु रहनुहोस्।"
+      }
+    };
+
+    /* ========================
+       2. SOCRATIC QUESTIONS
+    ======================== */
+    const QOD_DATA = [
+      {
+        en: "Is a belief true simply because many people accept it?",
+        ne: "के धेरै मानिसले स्वीकार गरेकै कारण कुनै विश्वास सत्य हुन्छ?",
+        replies: {
+          yes: { en: "Historically, most people once believed the Earth was flat. If consensus equals truth, did reality change when opinions changed?", ne: "इतिहासमा अधिकांश मानिसले पृथ्वी चेप्टो छ भन्थे। यदि बहुमत नै सत्य हो भने, विचार बदलिँदा के वास्तविकता पनि बदलियो?" },
+          no: { en: "Then how do we reliably separate a widely shared error from genuine knowledge? Is personal intuition enough?", ne: "त्यसो भए व्यापक रूपमा फैलिएको भ्रम र वास्तविक ज्ञानबीच कसरी भरपर्दो रूपमा फरक छुट्याउने?" },
+          depends: { en: "When is collective wisdom a good clue to truth (like peer-reviewed science), and when is it merely social conformity?", ne: "सामूहिक सहमति कहिले सत्यको बलियो संकेत हुन्छ (जस्तै वैज्ञानिक प्रमाण), र कहिले केवल सामाजिक अनुकरण मात्र?" }
+        }
+      },
+      {
+        en: "Can a person be truly happy without knowing the truth?",
+        ne: "के सत्य नजानिकन कोही व्यक्ति साँच्चै सुखी हुन सक्छ?",
+        replies: {
+          yes: { en: "If your closest friends secretly disliked you, yet you felt joyful every day, would you call that a good life?", ne: "यदि तपाईंका नजिकका साथीहरूले भित्रभित्रै तपाईंलाई मन नपराए पनि तपाईं हरेक दिन खुसी देखिनुहुन्छ भने, के त्यो असल जीवन हो?" },
+          no: { en: "Does that mean painful truth is always more valuable than comforting illusion, even if it brings lifelong sorrow?", ne: "के यसको अर्थ पीडादायी सत्य सधैँ सुखद भ्रमभन्दा मूल्यवान् हुन्छ, चाहे त्यसले जीवनभर दुःख नै किन नदियोस्?" },
+          depends: { en: "Which truths are essential for a meaningful life, and which small illusions are harmless?", ne: "अर्थपूर्ण जीवनका लागि कुन सत्यहरू अनिवार्य छन्, र कुन साना भ्रमहरू हानिरहित हुन्छन्?" }
+        }
+      },
+      {
+        en: "Do we choose freely, or are our choices shaped by causes beyond our control?",
+        ne: "के हामी स्वतन्त्र रूपमा छनोट गर्छौं, वा हाम्रा निर्णयहरू हाम्रो नियन्त्रण बाहिरका कारणले तय हुन्छन्?",
+        replies: {
+          yes: { en: "Did you choose your genes, your childhood, or the desires that popped into your mind just now?", ne: "के तपाईंले आफ्नो जन्म, बाल्यकाल, वा अहिले भर्खर मनमा आएको इच्छा आफैँ छान्नुभएको थियो?" },
+          no: { en: "If no one has free will, is it still fair to praise people for kindness or punish them for crime?", ne: "यदि कसैसँग स्वतन्त्र इच्छा छैन भने, दयालु कामको प्रशंसा गर्नु वा अपराधको सजाय दिनु कत्तिको न्यायसंगत हुन्छ?" },
+          depends: { en: "Could freedom mean acting according to your own reasoned values, even if those values had prior causes?", ne: "के स्वतन्त्रताको अर्थ आफ्ना विवेकपूर्ण मूल्यअनुसार कार्य गर्नु हुन सक्छ, चाहे ती मूल्यका आफ्नै कारण किन नहुन्?" }
+        }
+      },
+      {
+        en: "What makes an action morally right: its intention or its consequences?",
+        ne: "कुनै कार्यलाई नैतिक रूपमा सही केले बनाउँछ: त्यसको नियतले कि परिणामले?",
+        replies: {
+          yes: { en: "What if a pure intention accidentally causes great harm—or a selfish motive accidentally saves lives?", ne: "यदि असल नियतले अन्जानमा ठूलो हानि पुर्‍यायो भने, वा स्वार्थी नियतले अन्जानमा कसैको ज्यान बचायो भने के भन्ने?" },
+          no: { en: "If neither intention nor consequence alone decides it, does character (virtue) or moral duty fill the gap?", ne: "यदि नियत वा परिणाम एक्लैले निर्णय गर्दैन भने, के चरित्र (सद्गुण) वा कर्तव्यले त्यो खाली ठाउँ भर्छ?" },
+          depends: { en: "When intention and consequence clash, which one should carry more weight in real life?", ne: "जब असल नियत र खराब परिणाम आपसमा टकराउँछन्, व्यावहारिक जीवनमा कुनलाई बढी महत्त्व दिनुपर्छ?" }
+        }
+      },
+      {
+        en: "Can a machine truly understand something, or only process symbols?",
+        ne: "के यन्त्रले कुनै कुरा साँच्चै बुझ्न सक्छ, वा केवल संकेत र तथ्यांक प्रशोधन मात्र गर्छ?",
+        replies: {
+          yes: { en: "If a machine understands, does it need conscious feelings, or is accurate behavior enough?", ne: "यदि यन्त्रले बुझ्छ भने, के त्यसमा चेतना र अनुभूति हुनुपर्छ, कि सही उत्तर दिनु मात्र पर्याप्त छ?" },
+          no: { en: "Our own brains also process electrical signals. What gives human neurons understanding that silicon chips lack?", ne: "हाम्रो मस्तिष्कले पनि विद्युतीय संकेत नै प्रशोधन गर्छ। मानव मस्तिष्कमा त्यस्तो के छ जुन सिलिकन चिपमा छैन?" },
+          depends: { en: "How would you test the difference between genuine understanding and a flawless imitation of it?", ne: "वास्तविक बुझाइ र त्यसको त्रुटिरहित नक्कलबीचको फरक तपाईं कसरी जाँच्नुहुन्छ?" }
+        }
+      },
+      {
+        en: "Is mathematics invented by humans or discovered in reality?",
+        ne: "के गणित मानवद्वारा आविष्कार गरिएको हो कि प्रकृतिमा पहिलेदेखि नै अवस्थित सत्यको खोज हो?",
+        replies: {
+          yes: { en: "If humans invented math, why does it predict planetary orbits and quantum physics with astonishing precision?", ne: "यदि गणित मानव आविष्कार मात्र हो भने, यसले ग्रहहरूको गति र भौतिकशास्त्रको यति सटीक भविष्यवाणी कसरी गर्छ?" },
+          no: { en: "If numbers exist independently of humans, where do they exist, and how do our minds access them?", ne: "यदि संख्याहरू मानवभन्दा स्वतन्त्र रूपमा अस्तित्वमा छन् भने, ती कहाँ छन् र हाम्रो मनले तिनलाई कसरी बुझ्छ?" },
+          depends: { en: "Perhaps humans invent the symbols and rules, while discovering the logical patterns that follow?", ne: "के मानवले संकेत र नियम आविष्कार गर्छ, तर त्यसबाट निस्कने तार्किक ढाँचाहरू चाहिँ खोज गर्छ?" }
+        }
+      }
+    ];
+
+    /* ========================
+       3. ALL 15 FIELDS OF PHILOSOPHY (EN + NE)
+    ======================== */
+    const FIELDS = [
+      {
+        id: "intro", num: 1, icon: "📘", cat: "core",
+        en: {
+          title: "1. Introduction to Philosophy",
+          short: "Understand what philosophy is, why it matters, and how philosophical inquiry works.",
+          overview: "Philosophy (from Greek 'philosophia', love of wisdom) investigates the foundational questions that underlie science, religion, politics, and everyday life. Rather than memorizing dogma, it trains us to clarify concepts, examine assumptions, and build sound arguments.",
+          coreQ: "What does it mean to live an examined life rather than an unexamined one?",
+          topics: ["What is philosophy?", "Why do we philosophize?", "Branches of philosophy", "Philosophy vs science", "Philosophy vs religion", "Philosophy and common sense", "How to think like a philosopher", "Western and Eastern philosophy"],
+          thinkers: "Socrates, Plato, Aristotle, Bertrand Russell, Gargi Vachaknavi",
+          reflect: "Notice one belief you held since childhood without ever questioning it. What reasons support it today?"
+        },
+        ne: {
+          title: "१. दर्शनशास्त्रको परिचय",
+          short: "दर्शनशास्त्र के हो, यो किन महत्त्वपूर्ण छ र दार्शनिक अन्वेषण कसरी गरिन्छ बुझ्नुहोस्।",
+          overview: "दर्शनशास्त्र (विवेकप्रतिको प्रेम र सत्यको प्रत्यक्ष बोध) ले विज्ञान, धर्म, राजनीति र दैनिक जीवनका आधारभूत प्रश्नहरूको खोजी गर्छ। यसले अन्धविश्वास घोक्न होइन, अवधारणा स्पष्ट पार्न, मान्यता जाँच्न र बलियो तर्क निर्माण गर्न सिकाउँछ।",
+          coreQ: "परीक्षण नगरी बाँचिएको जीवनभन्दा परीक्षण गरिएको जीवन बाँच्नुको अर्थ के हो?",
+          topics: ["दर्शनशास्त्र के हो?", "हामी किन चिन्तन गर्छौं?", "दर्शनशास्त्रका शाखाहरू", "दर्शनशास्त्र र विज्ञान", "दर्शनशास्त्र र धर्म", "सामान्य ज्ञान र दर्शन", "दार्शनिकजस्तो कसरी सोच्ने", "पाश्चात्य र पूर्वीय दर्शन"],
+          thinkers: "सुकरात, प्लेटो, अरस्तू, बर्ट्रान्ड रसेल, गार्गी वाचक्नवी",
+          reflect: "बाल्यकालदेखि प्रश्न नगरी मान्दै आएको कुनै एउटा विश्वास सम्झनुहोस्। आज त्यसलाई पुष्टि गर्ने के प्रमाण छ?"
+        }
+      },
+      {
+        id: "history", num: 2, icon: "🏛️", cat: "traditions",
+        en: {
+          title: "2. History of Philosophy",
+          short: "Trace the development of philosophical ideas across eras and civilizations.",
+          overview: "Studying the history of philosophy reveals an ongoing global conversation spanning millennia—from ancient Greece, Nepal, India, and China to the Islamic Golden Age, the European Enlightenment, and modern analytic and continental thought.",
+          coreQ: "How have historical struggles and discoveries reshaped what humanity considers reasonable?",
+          topics: ["Ancient Greek", "Hellenistic & Stoicism", "Medieval", "Renaissance", "Modern & Enlightenment", "19th & 20th Century", "Contemporary", "Eastern & Islamic traditions"],
+          thinkers: "Socrates, Buddha, Confucius, Ibn Sina (Avicenna), Descartes, Kant, Simone de Beauvoir",
+          reflect: "Which ideas widely accepted today might future generations look back on with surprise?"
+        },
+        ne: {
+          title: "२. दर्शनशास्त्रको इतिहास",
+          short: "विभिन्न कालखण्ड र सभ्यताहरूमा दार्शनिक विचारहरूको विकासक्रम बुझ्नुहोस्।",
+          overview: "दर्शनशास्त्रको इतिहास हजारौँ वर्षदेखि चलिरहेको विश्वव्यापी संवाद हो—प्राचीन युनान, नेपाल, भारत र चीनदेखि इस्लामिक स्वर्णयुग, युरोपेली प्रबोधन काल र आधुनिक समकालीन चिन्तनसम्म।",
+          coreQ: "ऐतिहासिक संघर्ष र खोजहरूले मानवजातिको विवेकको परिभाषालाई कसरी बदलेका छन्?",
+          topics: ["प्राचीन युनानी", "हेलेनिस्टिक र स्टोइसिज्म", "मध्यकालीन", "पुनर्जागरण", "आधुनिक र प्रबोधन काल", "१९औँ र २०औँ शताब्दी", "समकालीन दर्शन", "पूर्वीय र इस्लामिक परम्परा"],
+          thinkers: "सुकरात, गौतम बुद्ध, कन्फ्युसियस, इब्न सिना, देकार्त, कान्ट, सिमोन द बोभुआर",
+          reflect: "आज हामीले सामान्य मानेका कुन विचारलाई भविष्यका पुस्ताले अचम्म मानेर हेर्लान्?"
+        }
+      },
+      {
+        id: "logic", num: 3, icon: "🧩", cat: "core",
+        en: {
+          title: "3. Logic and Critical Thinking",
+          short: "Build clear arguments, evaluate evidence, and recognize faulty reasoning.",
+          overview: "Logic is the toolkit of philosophy. It distinguishes valid arguments from persuasive tricks, helping us spot cognitive biases, hidden premises, paradoxes, and logical fallacies in media, debates, and daily decisions.",
+          coreQ: "What makes a conclusion genuinely follow from its premises?",
+          topics: ["Deductive reasoning", "Inductive reasoning", "Abductive reasoning", "Propositional & Predicate logic", "Logical fallacies", "Cognitive biases", "Argument analysis", "Paradoxes"],
+          thinkers: "Aristotle, Gautama (Nyaya Sutra), Gottlob Frege, Kurt Gödel, Daniel Kahneman",
+          reflect: "Next time you hear a heated debate, pause and ask: is this person attacking the argument or the speaker?"
+        },
+        ne: {
+          title: "३. तर्कशास्त्र र समालोचनात्मक चिन्तन",
+          short: "स्पष्ट तर्क निर्माण गर्नुहोस्, प्रमाण जाँच्नुहोस् र त्रुटिपूर्ण तर्क पहिचान गर्नुहोस्।",
+          overview: "तर्कशास्त्र दर्शनशास्त्रको औजार हो। यसले सही तर्क र भ्रामक चालबीच फरक छुट्याउन मद्दत गर्छ, र सञ्चारमाध्यम, बहस तथा दैनिक निर्णयमा लुकेका पूर्वाग्रह र तार्किक त्रुटि पत्ता लगाउन सिकाउँछ।",
+          coreQ: "कुन आधारमा कुनै निष्कर्ष आफ्ना प्रमाणहरूबाट सही रूपमा निस्किएको मानिन्छ?",
+          topics: ["निगमनात्मक तर्क", "आगमनात्मक तर्क", "अनुमानित तर्क", "प्रतीकात्मक तर्कशास्त्र", "तार्किक त्रुटिहरू (Fallacies)", "संज्ञानात्मक पूर्वाग्रह", "तर्क विश्लेषण", "विरोधाभासहरू"],
+          thinkers: "अरस्तू, अक्षपाद गौतम (न्यायसूत्र), गट्लब फ्रेगे, कर्ट गोडेल",
+          reflect: "अर्को पटक तातो बहस सुन्दा सोच्नुहोस्: वक्ताले तर्कको खण्डन गरिरहेको छ कि व्यक्तिको?"
+        }
+      },
+      {
+        id: "ethics", num: 4, icon: "⚖️", cat: "core",
+        en: {
+          title: "4. Ethics and Moral Philosophy",
+          short: "Investigate what makes actions right or wrong and how people ought to live together.",
+          overview: "Ethics asks how we should act and why. It compares major frameworks—maximizing well-being (Utilitarianism), following universal duties (Deontology), and cultivating character (Virtue Ethics)—and applies them to AI, medicine, education, and the environment.",
+          coreQ: "How should we balance our own interests with our obligations to others?",
+          topics: ["What is morality?", "Utilitarianism", "Deontological ethics", "Virtue ethics", "Moral relativism vs absolutism", "Justice and human rights", "Environmental & AI ethics", "Professional & educational ethics"],
+          thinkers: "Aristotle, Immanuel Kant, John Stuart Mill, Peter Singer, Martha Nussbaum",
+          reflect: "When you decide something is 'unfair', what underlying moral principle are you appealing to?"
+        },
+        ne: {
+          title: "४. नीतिशास्त्र र नैतिक दर्शन",
+          short: "कुन कार्य सही वा गलत हो र मानिसहरू सँगै कसरी बाँच्नुपर्छ भन्ने खोज गर्नुहोस्।",
+          overview: "नीतिशास्त्रले हामीले कस्तो व्यवहार गर्नुपर्छ र किन भन्ने प्रश्न गर्छ। यसले उपयोगितावाद (अधिकतम हित), कर्तव्यशास्त्र (सार्वभौम नियम) र सद्गुण नीतिशास्त्र (चरित्र निर्माण) लाई एआई, वातावरण, शिक्षा र पेसागत जीवनमा लागू गर्छ।",
+          coreQ: "हामीले आफ्नो स्वार्थ र अरूप्रतिको दायित्वबीच सन्तुलन कसरी मिलाउनुपर्छ?",
+          topics: ["नैतिकता के हो?", "उपयोगितावाद", "कर्तव्यशास्त्र", "सद्गुण नीतिशास्त्र", "नैतिक सापेक्षतावाद", "न्याय र मानव अधिकार", "वातावरणीय र एआई नैतिकता", "पेसागत र शैक्षिक नैतिकता"],
+          thinkers: "अरस्तू, इम्यानुएल कान्ट, जोन स्टुअर्ट मिल, पिटर सिङ्गर, मार्था नुस्बाम",
+          reflect: "जब तपाईं कुनै कुरालाई 'अन्यायपूर्ण' भन्नुहुन्छ, तपाईं कुन नैतिक सिद्धान्तको आधार लिइरहनुभएको हुन्छ?"
+        }
+      },
+      {
+        id: "metaphysics", num: 5, icon: "🌌", cat: "core",
+        en: {
+          title: "5. Metaphysics",
+          short: "Ask what exists and examine the deepest structure and nature of reality.",
+          overview: "Metaphysics goes beyond surface appearances to ask what reality is made of. It explores time, space, causality, personal identity, free will versus determinism, and why there is something rather than nothing.",
+          coreQ: "What is the fundamental nature of reality, time, and existence?",
+          topics: ["Reality and existence", "Mind and body", "Free will vs determinism", "Time and space", "Causality", "Identity over time", "Possibility and necessity", "The problem of evil"],
+          thinkers: "Parmenides, Aristotle, Baruch Spinoza, Nagarjuna, David Lewis",
+          reflect: "Every cell in your body changes over the years. What makes you the same person you were ten years ago?"
+        },
+        ne: {
+          title: "५. तत्त्वमीमांसा",
+          short: "वास्तविकता के हो र अस्तित्वको गहिरो संरचना कस्तो छ भन्ने अध्ययन गर्नुहोस्।",
+          overview: "तत्त्वमीमांसाले बाहिरी आवरणभन्दा पर गएर वास्तविकता केबाट बनेको छ भन्ने प्रश्न गर्छ। यसले समय, स्थान, कार्य-कारण सम्बन्ध, स्वतन्त्र इच्छा बनाम नियतिवाद र अस्तित्वको आधारभूत प्रकृतिको खोज गर्छ।",
+          coreQ: "वास्तविकता, समय र अस्तित्वको आधारभूत प्रकृति के हो?",
+          topics: ["वास्तविकता र अस्तित्व", "मन र शरीर", "स्वतन्त्र इच्छा र नियतिवाद", "समय र स्थान", "कार्य-कारण सिद्धान्त", "पहिचान र निरन्तरता", "सम्भावना र अनिवार्यता", "दुःख र अशुभको समस्या"],
+          thinkers: "पार्मेनाइडिस, अरस्तू, स्पिनोजा, नागार्जुन, आदि शंकराचार्य",
+          reflect: "वर्षौंमा तपाईंको शरीरका कोषहरू बदलिन्छन्। त्यसो भए १० वर्षअघिको र आजको तपाईं एउटै व्यक्ति कसरी हुनुहुन्छ?"
+        }
+      },
+      {
+        id: "epistemology", num: 6, icon: "🔎", cat: "core",
+        en: {
+          title: "6. Epistemology",
+          short: "Explore knowledge, truth, evidence, justification, and the limits of what we can know.",
+          overview: "Epistemology is the theory of knowledge. In an era of misinformation and echo chambers, it equips us to distinguish genuine knowledge from lucky guesses, weigh rationalism against empiricism, and practice healthy skepticism.",
+          coreQ: "How do we know that what we believe is actually true?",
+          topics: ["What is knowledge?", "What is truth?", "Rationalism vs Empiricism", "Skepticism", "Perception and reality", "Belief vs knowledge", "Limits of human knowledge", "Confirmation bias"],
+          thinkers: "Plato, René Descartes, John Locke, David Hume, Edmund Gettier",
+          reflect: "What evidence would it take to make you change your mind on a topic you feel strongly about?"
+        },
+        ne: {
+          title: "६. ज्ञानमीमांसा",
+          short: "ज्ञान, सत्य, प्रमाण, औचित्य र मानव ज्ञानको सीमाको अन्वेषण गर्नुहोस्।",
+          overview: "ज्ञानमीमांसा ज्ञानको सिद्धान्त हो। भ्रामक सूचनाको युगमा यसले वास्तविक ज्ञान र अड्कलबाजीबीच फरक छुट्याउन, बुद्धिवाद र अनुभववादको तुलना गर्न र स्वस्थ शंकाको अभ्यास गर्न मद्दत गर्छ।",
+          coreQ: "हामीले विश्वास गरेको कुरा साँच्चै सत्य हो भनेर हामीलाई कसरी थाहा हुन्छ?",
+          topics: ["ज्ञान के हो?", "सत्य के हो?", "बुद्धिवाद र अनुभववाद", "संशयवाद", "प्रत्यक्ष अनुभव र वास्तविकता", "विश्वास बनाम ज्ञान", "मानव ज्ञानको सीमा", "पुष्टि पूर्वाग्रह"],
+          thinkers: "प्लेटो, रेने देकार्त, जोन लक, डेभिड ह्युम, प्रमाणशास्त्रका आचार्यहरू",
+          reflect: "तपाईंको बलियो धारणा भएको कुनै विषयमा विचार बदल्न कस्तो प्रमाण पर्याप्त होला?"
+        }
+      },
+      {
+        id: "mind", num: 7, icon: "🧠", cat: "mind",
+        en: {
+          title: "7. Philosophy of Mind & Consciousness",
+          short: "Investigate thought, awareness, personal identity, and the mind-brain relationship.",
+          overview: "How does a three-pound physical brain produce the vivid experience of tasting coffee, feeling grief, or seeing the color red? Philosophy of mind tackles the 'hard problem of consciousness' and asks whether AI could ever truly feel.",
+          coreQ: "Is the mind purely physical, or is consciousness something more?",
+          topics: ["What is consciousness?", "Mind-body problem", "Nature of thought", "Self-awareness", "Personal identity", "Emotions and reason", "AI and consciousness", "Can machines think?"],
+          thinkers: "René Descartes, Alan Turing, John Searle, David Chalmers, Daniel Dennett",
+          reflect: "If an AI writes a deeply moving poem about heartbreak, is it feeling sadness or recognizing patterns?"
+        },
+        ne: {
+          title: "७. मन र चेतनाको दर्शन",
+          short: "विचार, सचेतना, व्यक्तिगत पहिचान र मन-मस्तिष्कको सम्बन्ध अन्वेषण गर्नुहोस्।",
+          overview: "भौतिक मस्तिष्कले कसरी रङ देख्ने, संगीत सुन्ने वा दुःख महसुस गर्ने जीवन्त अनुभव पैदा गर्छ? मनको दर्शनले चेतनाको कठिन समस्या र कृत्रिम बुद्धिमत्ता (AI) मा चेतना सम्भव छ कि छैन भन्ने प्रश्न गर्छ।",
+          coreQ: "के मन पूर्ण रूपमा भौतिक प्रक्रिया हो, वा चेतना त्योभन्दा फरक कुरा हो?",
+          topics: ["चेतना के हो?", "मन-शरीर समस्या", "विचारको प्रकृति", "आत्म-सचेतना", "व्यक्तिगत पहिचान", "भावना र तर्क", "एआई र चेतना", "के मेसिनले सोच्न सक्छ?"],
+          thinkers: "रेने देकार्त, एलन ट्युरिङ, जोन सर्ल, डेभिड चाल्मर्स",
+          reflect: "यदि कुनै एआईले वियोगको मार्मिक कविता लेख्छ भने, के उसले पीडा महसुस गरिरहेको छ कि शब्दको ढाँचा मिलाइरहेको छ?"
+        }
+      },
+      {
+        id: "life", num: 8, icon: "🧭", cat: "mind",
+        en: {
+          title: "8. Existentialism & Philosophy of Life",
+          short: "Consider freedom, meaning, responsibility, suffering, happiness, and authenticity.",
+          overview: "Existentialism puts human lived experience at the center. If the universe does not hand us a pre-written script, we are radically free—and responsible—for creating our own meaning, facing mortality, and living authentically.",
+          coreQ: "How do we create meaning and live authentically in an uncertain world?",
+          topics: ["Meaning of life", "Freedom and responsibility", "Existentialism", "Absurdism", "Nihilism", "Authenticity", "Death and mortality", "Happiness vs pleasure", "Suffering and resilience"],
+          thinkers: "Søren Kierkegaard, Friedrich Nietzsche, Jean-Paul Sartre, Albert Camus, Viktor Frankl",
+          reflect: "Are you making your major life choices based on your own values, or to satisfy others' expectations?"
+        },
+        ne: {
+          title: "८. अस्तित्ववाद र जीवन दर्शन",
+          short: "स्वतन्त्रता, अर्थ, जिम्मेवारी, दुःख, सुख र प्रामाणिक जीवनको चिन्तन गर्नुहोस्।",
+          overview: "अस्तित्ववादले मानवको जीवन्त अनुभवलाई केन्द्रमा राख्छ। यदि ब्रह्माण्डले हामीलाई पूर्वनिर्धारित उद्देश्य दिएको छैन भने, हामी आफ्नो जीवनको अर्थ निर्माण गर्न स्वतन्त्र र जिम्मेवार छौं।",
+          coreQ: "अनिश्चित संसारमा हामी कसरी सार्थक र प्रामाणिक जीवन बाँच्न सक्छौं?",
+          topics: ["जीवनको अर्थ", "स्वतन्त्रता र जिम्मेवारी", "अस्तित्ववाद", "विसंगतिवाद (Absurdism)", "शून्यवाद", "प्रामाणिकता", "मृत्यु र नश्वरता", "सुख बनाम क्षणिक आनन्द", "दुःख र अस्तित्व"],
+          thinkers: "किर्केगार्ड, फ्रेडरिक नित्से, जाँ-पल सार्त्र, अल्बर्ट कामु, भिक्टर फ्र्याङ्कल",
+          reflect: "तपाईं जीवनका ठूला निर्णयहरू आफ्नै मूल्यका आधारमा गर्दै हुनुहुन्छ कि अरूको अपेक्षा पूरा गर्न?"
+        }
+      },
+      {
+        id: "political", num: 9, icon: "🏙️", cat: "society",
+        en: {
+          title: "9. Political and Social Philosophy",
+          short: "Examine justice, rights, political authority, power, freedom, and social organization.",
+          overview: "Political philosophy asks what makes a society just and legitimate. It examines the social contract, democracy, equality, freedom of expression, economic systems, feminism, and how power shapes everyday life.",
+          coreQ: "What makes a government legitimate, and what do citizens owe one another?",
+          topics: ["What is justice?", "Democracy and freedom", "Social contract theory", "Capitalism and socialism", "Equality and inequality", "Human rights", "Power and society", "Feminism & social justice", "Freedom of expression"],
+          thinkers: "Plato, John Locke, Jean-Jacques Rousseau, Karl Marx, John Rawls, Amartya Sen",
+          reflect: "Should absolute free speech protect speech that harms others? Where should the line be drawn?"
+        },
+        ne: {
+          title: "९. राजनीतिक र सामाजिक दर्शन",
+          short: "न्याय, अधिकार, राजनीतिक सत्ता, शक्ति, स्वतन्त्रता र सामाजिक संरचनाको अध्ययन गर्नुहोस्।",
+          overview: "राजनीतिक दर्शनले न्यायपूर्ण र वैध समाज कस्तो हुन्छ भन्ने प्रश्न गर्छ। यसले सामाजिक सम्झौता, लोकतन्त्र, समानता, अभिव्यक्ति स्वतन्त्रता, आर्थिक प्रणाली, नारीवाद र शक्तिको संरचनाको विश्लेषण गर्छ।",
+          coreQ: "सरकारको वैधता केले तय गर्छ, र नागरिकहरूको एकअर्काप्रतिको दायित्व के हो?",
+          topics: ["न्याय के हो?", "लोकतन्त्र र स्वतन्त्रता", "सामाजिक सम्झौता सिद्धान्त", "पुँजीवाद र समाजवाद", "समानता र असमानता", "मानव अधिकार", "शक्ति र समाज", "नारीवाद र सामाजिक न्याय", "अभिव्यक्ति स्वतन्त्रता"],
+          thinkers: "प्लेटो, जोन लक, रुसो, कार्ल मार्क्स, जोन रल्स, अमर्त्य सेन",
+          reflect: "अभिव्यक्ति स्वतन्त्रता र अरूलाई हानि पुर्‍याउने भाषणबीचको सीमा कहाँ कोरिनुपर्छ?"
+        }
+      },
+      {
+        id: "science", num: 10, icon: "🔬", cat: "science",
+        en: {
+          title: "10. Philosophy of Science",
+          short: "Study what makes knowledge scientific and how scientific explanations evolve.",
+          overview: "Science gives us extraordinary power to explain nature, but how does it work? Philosophers of science study the scientific method, Karl Popper's falsifiability, Thomas Kuhn's paradigm shifts, and the boundary between science and pseudoscience.",
+          coreQ: "What separates genuine scientific inquiry from pseudoscience?",
+          topics: ["What is science?", "Scientific method", "Falsifiability (Popper)", "Paradigm shifts (Kuhn)", "Scientific realism", "Science vs pseudoscience", "Scientific revolutions", "Limits of scientific knowledge"],
+          thinkers: "Francis Bacon, Karl Popper, Thomas Kuhn, Imre Lakatos, Nancy Cartwright",
+          reflect: "If a theory can 'explain' every possible outcome and can never be proven wrong, is it scientific?"
+        },
+        ne: {
+          title: "१०. विज्ञानको दर्शन",
+          short: "कुनै ज्ञान कसरी वैज्ञानिक बन्छ र वैज्ञानिक व्याख्याहरू कसरी बदलिन्छन् अध्ययन गर्नुहोस्।",
+          overview: "विज्ञानले प्रकृति बुझ्ने अद्भुत शक्ति दिन्छ, तर यो कसरी काम गर्छ? विज्ञानको दर्शनले वैज्ञानिक विधि, कार्ल पपरको असत्यता परीक्षण (Falsifiability), थोमस कुनको प्रतिमान परिवर्तन र विज्ञान बनाम छद्मविज्ञानको अध्ययन गर्छ।",
+          coreQ: "वास्तविक वैज्ञानिक अन्वेषण र छद्मविज्ञान (Pseudoscience) बीचको मुख्य भेद के हो?",
+          topics: ["विज्ञान के हो?", "वैज्ञानिक विधि", "असत्यता परीक्षण (पपर)", "प्रतिमान परिवर्तन (कुन)", "वैज्ञानिक यथार्थवाद", "विज्ञान बनाम छद्मविज्ञान", "वैज्ञानिक क्रान्तिहरू", "वैज्ञानिक ज्ञानको सीमा"],
+          thinkers: "फ्रान्सिस बेकन, कार्ल पपर, थोमस कुन, इम्रे लाकाटोस",
+          reflect: "यदि कुनै सिद्धान्तले हरेक कुरालाई व्याख्या गर्ने दाबी गर्छ र कहिल्यै गलत प्रमाणित हुन सक्दैन भने, के त्यो वैज्ञानिक हो?"
+        }
+      },
+      {
+        id: "math", num: 11, icon: "∞", cat: "science",
+        en: {
+          title: "11. Philosophy of Mathematics",
+          short: "Ask what numbers are, whether mathematical objects exist, and what proofs establish.",
+          overview: "You can touch three apples, but can you touch the number 3? Philosophy of mathematics examines Platonism, Formalism, Intuitionism, the paradoxes of infinity, and Gödel's incompleteness theorems.",
+          coreQ: "Do mathematical truths exist independently of human minds?",
+          topics: ["Nature of numbers", "Platonism in math", "Mathematical formalism", "Intuitionism", "Infinity & its paradoxes", "Nature of proof", "Discovery or invention?", "Gödel's incompleteness theorems"],
+          thinkers: "Pythagoras, Euclid, Georg Cantor, Bertrand Russell, Kurt Gödel",
+          reflect: "If humanity vanished tomorrow, would 2 + 2 still equal 4?"
+        },
+        ne: {
+          title: "११. गणितको दर्शन",
+          short: "संख्याहरू के हुन्, के गणितीय वस्तुको स्वतन्त्र अस्तित्व छ र प्रमाणले के स्थापित गर्छ जान्नुहोस्।",
+          overview: "तपाईं तीनवटा स्याउ छुन सक्नुहुन्छ, तर के '३' संख्यालाई छुन सक्नुहुन्छ? गणितको दर्शनले प्लेटोवाद, औपचारिकतावाद, अनन्तताका विरोधाभासहरू र गोडेलको अपूर्णता प्रमेयको अध्ययन गर्छ।",
+          coreQ: "के गणितीय सत्यहरू मानव मस्तिष्कभन्दा स्वतन्त्र रूपमा अस्तित्वमा छन्?",
+          topics: ["संख्याको प्रकृति", "गणितमा प्लेटोवाद", "औपचारिकतावाद", "अन्तर्ज्ञानवाद", "अनन्तता र विरोधाभास", "गणितीय प्रमाणको प्रकृति", "खोज कि आविष्कार?", "गोडेलको अपूर्णता प्रमेय"],
+          thinkers: "पाइथागोरस, युक्लिड, जर्ज क्यान्टर, बर्ट्रान्ड रसेल, कर्ट गोडेल",
+          reflect: "यदि भोलि मानवजाति लोप भयो भने, के २ + २ = ४ अझै सत्य रहला?"
+        }
+      },
+      {
+        id: "aesthetics", num: 12, icon: "🎨", cat: "society",
+        en: {
+          title: "12. Aesthetics & Philosophy of Art",
+          short: "Explore beauty, taste, creativity, artistic meaning, and the experience of art.",
+          overview: "Why does a melody move us to tears or an imperfect handmade bowl feel deeply beautiful (Wabi-sabi)? Aesthetics investigates whether beauty is in the eye of the beholder or grounded in form, harmony, and cultural meaning.",
+          coreQ: "Is beauty purely subjective, or can some works of art be objectively better than others?",
+          topics: ["What is beauty?", "Subjective vs objective beauty", "Art and society", "Philosophy of music & literature", "Nature of creativity", "Aesthetics in mathematics", "Wabi-sabi & imperfection"],
+          thinkers: "Plato, Aristotle, David Hume, Immanuel Kant, Abhinavagupta (Rasa theory)",
+          reflect: "Can an artwork created solely by an algorithm carry the same emotional meaning as human art?"
+        },
+        ne: {
+          title: "१२. सौन्दर्यशास्त्र र कला दर्शन",
+          short: "सौन्दर्य, रुचि, सिर्जनशीलता, कलात्मक अर्थ र कलाको अनुभूति अन्वेषण गर्नुहोस्।",
+          overview: "कुनै धुनले हामीलाई किन भावुक बनाउँछ वा अपूर्ण कलाकृतिमा किन सौन्दर्य (वाबी-साबी) भेटिन्छ? सौन्दर्यशास्त्रले सौन्दर्य हेर्ने आँखामा हुन्छ कि वस्तुको रूप, लय र रसमा भन्ने खोजी गर्छ।",
+          coreQ: "के सौन्दर्य पूर्ण रूपमा व्यक्तिपरक हुन्छ, कि कलाको वस्तुपरक मापदण्ड पनि हुन्छ?",
+          topics: ["सौन्दर्य के हो?", "व्यक्तिपरक बनाम वस्तुपरक सौन्दर्य", "कला र समाज", "संगीत र साहित्यको दर्शन", "सिर्जनशीलताको प्रकृति", "गणितमा सौन्दर्य", "वाबी-साबी र अपूर्णता"],
+          thinkers: "प्लेटो, अरस्तू, डेभिड ह्युम, इम्यानुएल कान्ट, अभिनवगुप्त (रस सिद्धान्त)",
+          reflect: "के एल्गोरिदमले मात्र बनाएको कलामा मानवीय कलाजस्तै गहिरो भावनात्मक अर्थ हुन सक्छ?"
+        }
+      },
+      {
+        id: "eastern", num: 13, icon: "☸️", cat: "traditions",
+        en: {
+          title: "13. Eastern Philosophy",
+          short: "Explore rich philosophical traditions from Nepal, South Asia, East Asia, and beyond.",
+          overview: "Eastern philosophy encompasses diverse, rigorous traditions—not one single worldview. From Gautama Buddha's teachings on impermanence and Madhyamaka, to Hindu schools (Nyaya, Samkhya, Yoga, Advaita Vedanta), Jain Anekantavada (many-sidedness), Confucian ethics, Taoism, and Nepali intellectual heritage.",
+          coreQ: "How do self-knowledge, interconnectedness, and detachment transform human suffering?",
+          topics: ["Buddhist philosophy & Madhyamaka", "Hindu schools (Nyaya, Samkhya, Yoga)", "Advaita Vedanta & Non-dualism", "Jain philosophy (Anekantavada)", "Confucianism & Taoism", "Impermanence & suffering", "Nepali philosophical traditions", "Islamic philosophy"],
+          thinkers: "Gautama Buddha, Nagarjuna, Adi Shankara, Mahavira, Confucius, Laozi, Jayaprakash Malla / Himalayan scholars",
+          reflect: "Jain philosophy teaches Anekantavada—that complex reality has many sides. How would this change online arguments?"
+        },
+        ne: {
+          title: "१३. पूर्वीय दर्शन",
+          short: "नेपाल, दक्षिण एसिया र पूर्वी एसियाका समृद्ध दार्शनिक परम्पराहरूको अध्ययन गर्नुहोस्।",
+          overview: "पूर्वीय दर्शन एउटै विचार होइन, अनेकौँ गहन परम्पराहरूको संगम हो। लुम्बिनीमा जन्मेका गौतम बुद्धको अनित्यता र मध्यममार्गदेखि न्याय, सांख्य, योग, अद्वैत वेदान्त, जैन अनेका्न्तवाद, कन्फ्युसियसवाद, ताओवाद र नेपाली बौद्धिक परम्परासम्म यसमा पर्दछन्।",
+          coreQ: "आत्मज्ञान, पारस्परिक निर्भरता र अनासक्तिले मानव दुःखलाई कसरी रूपान्तरण गर्छ?",
+          topics: ["बौद्ध दर्शन र माध्यमक", "षड्दर्शन (न्याय, सांख्य, योग)", "अद्वैत वेदान्त", "जैन दर्शन (अनेकान्तवाद)", "कन्फ्युसियसवाद र ताओवाद", "अनित्यता र दुःखको प्रकृति", "नेपाली दार्शनिक परम्परा", "इस्लामिक दर्शन"],
+          thinkers: "गौतम बुद्ध, नागार्जुन, आदि शंकराचार्य, महावीर, कन्फ्युसियस, लाओत्से",
+          reflect: "जैन दर्शनको 'अनेकान्तवाद' ले सत्यका अनेक पक्ष हुन्छन् भन्छ। यसले आजका बहसहरूलाई कसरी सुधार्न सक्छ?"
+        }
+      },
+      {
+        id: "thought", num: 14, icon: "💭", cat: "traditions",
+        en: {
+          title: "14. Philosophical Questions & Thought Experiments",
+          short: "Use imagined situations to test intuitions, principles, and hidden assumptions.",
+          overview: "Philosophers use thought experiments the way physicists use laboratories. By stripping away distractions, scenarios like Plato's Cave, the Trolley Problem, the Experience Machine, and the Veil of Ignorance reveal the true consequences of our principles.",
+          coreQ: "What do extreme hypothetical scenarios reveal about our everyday moral and logical intuitions?",
+          topics: ["The Trolley Problem", "Plato's Allegory of the Cave", "Ship of Theseus", "Nozick's Experience Machine", "Brain in a Vat", "Searle's Chinese Room", "Rawls' Veil of Ignorance", "Prisoner's Dilemma"],
+          thinkers: "Plato, Philippa Foot, Robert Nozick, John Searle, John Rawls",
+          reflect: "Jump down to the Interactive Thought Lab below to test your own intuitions on these scenarios!"
+        },
+        ne: {
+          title: "१४. दार्शनिक प्रश्न र विचार प्रयोगहरू",
+          short: "अन्तर्ज्ञान, सिद्धान्त र लुकेका मान्यता जाँच्न काल्पनिक परिस्थितिहरूको प्रयोग गर्नुहोस्।",
+          overview: "वैज्ञानिकले प्रयोगशाला प्रयोग गरेझैँ दार्शनिकहरूले विचार प्रयोग (Thought Experiments) प्रयोग गर्छन्। प्लेटोको गुफा, ट्रली समस्या, अनुभव मेसिन र अज्ञानताको पर्दा जस्ता कल्पनाले हाम्रा सिद्धान्तको गहिरो परीक्षण गर्छन्।",
+          coreQ: "काल्पनिक परिस्थितिहरूले हाम्रा दैनिक नैतिक र तार्किक धारणाबारे के उजागर गर्छन्?",
+          topics: ["ट्रली समस्या", "प्लेटोको गुफाको रूपक", "थिसियसको जहाज", "अनुभव मेसिन", "भाँडोमा मस्तिष्क", "चिनियाँ कोठा", "अज्ञानताको पर्दा", "कैदीको दुविधा"],
+          thinkers: "प्लेटो, फिलिप्पा फुट, रोबर्ट नोजिक, जोन सर्ल, जोन रल्स",
+          reflect: "तलको 'अन्तरक्रियात्मक विचार प्रयोगशाला' मा गएर यी प्रयोगहरूमा आफ्नो निर्णय जाँच्नुहोस्!"
+        }
+      },
+      {
+        id: "everyday", num: 15, icon: "🌱", cat: "traditions",
+        en: {
+          title: "15. Philosophy in Everyday Life",
+          short: "Turn reflection into practical habits for clearer decisions and intellectual humility.",
+          overview: "Philosophy is not locked inside ivory towers. It helps us handle criticism without ego, avoid self-deception, question harmful social pressures, make calmer decisions under stress, and cultivate intellectual humility.",
+          coreQ: "How can philosophical habits make our daily decisions wiser and kinder?",
+          topics: ["Making better decisions", "Questioning social beliefs", "Independent thinking", "Handling criticism calmly", "Intellectual humility", "Avoiding self-deception", "Questioning traditions wisely", "Living a meaningful life"],
+          thinkers: "Epictetus, Marcus Aurelius, Michel de Montaigne, Martha Nussbaum",
+          reflect: "Practice the Stoic filter today: separate what is within your control from what is not, and invest your energy wisely."
+        },
+        ne: {
+          title: "१५. दैनिक जीवनमा दर्शनशास्त्र",
+          short: "स्पष्ट निर्णय र बौद्धिक विनम्रताका लागि चिन्तनलाई व्यावहारिक बानीमा बदल्नुहोस्।",
+          overview: "दर्शनशास्त्र किताबमा मात्र सीमित छैन। यसले अहंकार नराखी आलोचना स्वीकार्न, आत्म-वञ्चनाबाट बच्न, हानिकारक सामाजिक दबाबमा प्रश्न गर्न र तनावमा शान्त भएर सही निर्णय लिन मद्दत गर्छ।",
+          coreQ: "दार्शनिक बानीहरूले हाम्रा दैनिक निर्णयलाई कसरी अझ विवेकपूर्ण र दयालु बनाउन सक्छन्?",
+          topics: ["असल निर्णय लिने कला", "सामाजिक मान्यताको परीक्षण", "स्वतन्त्र चिन्तन", "आलोचनाको सामना", "बौद्धिक विनम्रता", "आत्म-वञ्चनाबाट मुक्ति", "परम्परामा विवेकशील प्रश्न", "अर्थपूर्ण जीवन"],
+          thinkers: "इपिक्टेटस, मार्कस अरेलियस, मिसेल द मोन्टेन",
+          reflect: "आज स्टोइक नियम अभ्यास गर्नुहोस्: आफ्नो नियन्त्रणमा भएका र नभएका कुरा छुट्याउनुहोस्, र ऊर्जा सही ठाउँमा लगाउनुहोस्।"
+        }
+      }
+    ];
+
+    /* ========================
+       4. HISTORY DATA
+    ======================== */
+    const HISTORY_DATA = [
+      { trad: "western", en: ["Ancient Greek", "Socrates, Plato, Aristotle", "Virtue, forms, logic, citizenship, and the examined life"], ne: ["प्राचीन युनानी", "सुकरात, प्लेटो, अरस्तू", "सद्गुण, तर्कशास्त्र, नागरिकता र परीक्षित जीवन"] },
+      { trad: "western", en: ["Hellenistic", "Epicurus, Zeno of Citium, Seneca", "Inner peace, Stoic resilience, and living well amid uncertainty"], ne: ["हेलेनिस्टिक काल", "एपिक्युरस, जेनो, सेनेका", "मानसिक शान्ति, स्टोइक धैर्य र अनिश्चिततामा सन्तुलित जीवन"] },
+      { trad: "eastern", en: ["South Asian (Ancient)", "Gautama Buddha, Mahavira, Kapila, Gautama (Nyaya)", "Suffering, impermanence, logic (Pramana), non-violence, and liberation"], ne: ["दक्षिण एसियाली (प्राचीन)", "गौतम बुद्ध, महावीर, कपिल, अक्षपाद गौतम", "दुःख, अनित्यता, प्रमाणशास्त्र, अहिंसा र मुक्ति"] },
+      { trad: "eastern", en: ["East Asian Classical", "Confucius, Laozi, Zhuangzi", "Social harmony, moral duty, effortless action (Wu Wei), and nature"], ne: ["पूर्वी एसियाली शास्त्रीय", "कन्फ्युसियस, लाओत्से, झुआङ्जी", "सामाजिक सद्भाव, नैतिक कर्तव्य, प्रकृति र सहजता (ताओ)"] },
+      { trad: "islamic", en: ["Islamic Golden Age", "Al-Farabi, Ibn Sina (Avicenna), Ibn Rushd (Averroes)", "Reconciling reason with revelation, metaphysics, and preserving Greek logic"], ne: ["इस्लामिक स्वर्णयुग", "अल-फराबी, इब्न सिना, इब्न रुश्द", "तर्क र आस्थाको समन्वय, तत्त्वमीमांसा र तर्कशास्त्रको विकास"] },
+      { trad: "western", en: ["Medieval & Renaissance", "Augustine, Thomas Aquinas, Machiavelli, Erasmus", "Faith and reason, natural law, humanism, and political realism"], ne: ["मध्यकालीन र पुनर्जागरण", "अगस्टिन, थोमस एक्विनास, म्याकियाभेली", "आस्था र विवेक, प्राकृतिक कानुन, मानवतावाद र राजनीतिक यथार्थवाद"] },
+      { trad: "western", en: ["Early Modern & Enlightenment", "Descartes, Spinoza, Locke, Hume, Kant, Rousseau", "Foundations of knowledge, human rights, autonomy, and scientific reason"], ne: ["आधुनिक र प्रबोधन काल", "देकार्त, स्पिनोजा, लक, ह्युम, कान्ट, रुसो", "ज्ञानको आधार, मानव अधिकार, स्वायत्तता र वैज्ञानिक विवेक"] },
+      { trad: "western", en: ["19th & 20th Century", "Nietzsche, Marx, Kierkegaard, Sartre, Camus, Wittgenstein, Beauvoir", "Freedom, alienation, language, existential meaning, and gender"], ne: ["१९औँ र २०औँ शताब्दी", "नित्से, मार्क्स, सार्त्र, कामु, विट्गेन्स्टाइन, बोभुआर", "स्वतन्त्रता, भाषा, अस्तित्वगत अर्थ, समाज र लैङ्गिक समानता"] },
+      { trad: "western", en: ["Contemporary Global", "John Rawls, Michel Foucault, Peter Singer, Martha Nussbaum, Amartya Sen", "Justice, power, bioethics, AI ethics, and human capabilities"], ne: ["समकालीन विश्व दर्शन", "जोन रल्स, मिसेल फुको, पिटर सिङ्गर, अमर्त्य सेन", "न्याय, शक्ति, जैविक र एआई नैतिकता तथा मानव क्षमता"] }
+    ];
+
+    /* ========================
+       5. BELIEFS DATA
+    ======================== */
+    const BELIEFS_DATA = [
+      {
+        en: { tag: "Society & Appearance", q: "Does having long hair or unconventional style make someone less professional?", p: "Separate personal appearance from competence. What evidence proves hairstyle affects someone's ability to teach or work?", a: "Consider whether the judgment comes from measurable job performance, a safety rule, cultural habit, or personal bias. Ask whether the exact same standard is applied consistently to everyone." },
+        ne: { tag: "समाज र पहिरन", q: "के लामो कपाल वा फरक शैली हुँदैमा कोही व्यक्ति कम व्यावसायिक हुन्छ?", p: "व्यक्तिगत रूपरङ र कार्यदक्षतालाई छुट्याएर हेर्नुहोस्। कपालको शैलीले पढाउने वा काम गर्ने क्षमतामा असर गर्छ भन्ने के प्रमाण छ?", a: "यो मूल्यांकन वास्तविक कार्यसम्पादनमा आधारित छ कि सांस्कृतिक बानी र व्यक्तिगत पूर्वाग्रहमा? के सबैलाई एउटै मापदण्ड लागू गरिन्छ?" }
+      },
+      {
+        en: { tag: "Education", q: "Does a written examination reliably measure intelligence?", p: "Which abilities do timed exams measure well, and which vital human abilities might they miss?", a: "Consider memory, reasoning, creativity, anxiety, language barriers, and access to resources. An exam score is evidence of performance on one specific test—not a complete measure of a human mind." },
+        ne: { tag: "शिक्षा", q: "के लिखित परीक्षाले बुद्धिमत्ताको भरपर्दो मापन गर्छ?", p: "समयबद्ध परीक्षाले कुन क्षमता राम्ररी नाप्छ, र कुन महत्त्वपूर्ण मानवीय क्षमता छुटाउँछ?", a: "स्मरणशक्ति, सिर्जनशीलता, परीक्षाको तनाव, भाषिक सहजता र स्रोतको पहुँचलाई विचार गर्नुहोस्। प्राप्तांक एउटा विशेष परीक्षाको नतिजा मात्र हो, व्यक्तिको समग्र क्षमताको पूर्ण विवरण होइन।" }
+      },
+      {
+        en: { tag: "Human Nature", q: "Are humans naturally selfish or naturally cooperative?", p: "Can a single label explain human behavior across every culture and situation?", a: "Evidence shows deep capacities for both competition and extraordinary empathy, reciprocity, and teamwork. Rather than picking one label, ask which social environments bring out cooperation versus selfishness." },
+        ne: { tag: "मानव स्वभाव", q: "के मानिस स्वभावैले स्वार्थी हुन्छन् कि सहयोगी?", p: "के एउटै विशेषणले हरेक संस्कृति र परिस्थितिमा मानव व्यवहारको व्याख्या गर्न सक्छ?", a: "मानिसमा प्रतिस्पर्धा र गहिरो सहानुभूति, सहकार्य दुवैको क्षमता देखिन्छ। एउटै ट्याग लगाउनुभन्दा कस्तो सामाजिक वातावरणले सहयोग वा स्वार्थ बढाउँछ भनी खोज्नु बढी सार्थक हुन्छ।" }
+      },
+      {
+        en: { tag: "Life & Values", q: "Is happiness the ultimate purpose of life?", p: "Could meaning, truth, relationships, duty, or freedom matter even when they bring struggle?", a: "First clarify what 'happiness' means: fleeting pleasure, deep contentment, or Aristotelian 'eudaimonia' (human flourishing through virtue and purpose). Different traditions weigh these very differently." },
+        ne: { tag: "जीवन र मूल्य", q: "के सुख नै जीवनको अन्तिम उद्देश्य हो?", p: "के अर्थ, सत्य, सम्बन्ध, कर्तव्य वा स्वतन्त्रताले संघर्ष ल्याए पनि तिनको आफ्नै मूल्य हुँदैन?", a: "पहिले 'सुख' को अर्थ स्पष्ट पार्नुहोस्: क्षणिक आनन्द, गहिरो सन्तुष्टि, वा सद्गुण र उद्देश्यपूर्ण जीवन (Eudaimonia)? विभिन्न दर्शनले यसको फरक उत्तर दिन्छन्।" }
+      }
+    ];
+
+    /* ========================
+       6. THOUGHT EXPERIMENTS LAB
+    ======================== */
+    const LAB_DATA = [
+      {
+        en: {
+          title: "The Trolley Problem",
+          scenario: "A runaway trolley is heading toward five people tied to the tracks. You stand next to a lever. If you pull it, the trolley switches to another track where only one person is tied. What do you do?",
+          c1: "Pull the lever (save five, sacrifice one)",
+          r1: "<strong>Utilitarian Intuition:</strong> You prioritized minimizing total harm (5 lives > 1 life). Critics ask: does using a person as a mere means violate their individual right to life?",
+          c2: "Do not pull the lever (refuse to actively kill)",
+          r2: "<strong>Deontological Intuition:</strong> You distinguished between actively causing a death and letting a tragedy occur. Critics ask: is failing to save five people when you easily could also a moral choice?"
+        },
+        ne: {
+          title: "ट्रली समस्या",
+          scenario: "अनियन्त्रित रेल लिकमा बाँधिएका ५ जनातर्फ गइरहेको छ। तपाईं लिभर नजिक हुनुहुन्छ। लिभर तान्दा रेल अर्को लिकमा जान्छ जहाँ १ जना मात्र बाँधिएको छ। तपाईं के गर्नुहुन्छ?",
+          c1: "लिभर तान्ने (५ जना बचाउने, १ जनाको ज्यान जाने)",
+          r1: "<strong>उपयोगितावादी दृष्टिकोण:</strong> तपाईंले कुल क्षति कम गर्ने (५ जीवन > १ जीवन) छान्नुभयो। आलोचक सोध्छन्: अरूलाई बचाउन एक निर्दोषलाई साधन बनाउनु कत्तिको न्यायसंगत हो?",
+          c2: "लिभर नतान्ने (आफैँ हत्याको कारण नबन्ने)",
+          r2: "<strong>कर्तव्यशास्त्रीय दृष्टिकोण:</strong> तपाईंले सक्रिय रूपमा ज्यान लिनु र दुर्घटना हुन दिनुबीच फरक छुट्याउनुभयो। आलोचक सोध्छन्: बचाउन सक्दा-सक्दै ५ जनालाई मर्न दिनु पनि नैतिक निर्णय होइन र?"
+        }
+      },
+      {
+        en: {
+          title: "The Experience Machine",
+          scenario: "Scientists offer to plug you into a machine that simulates any joyful life you desire—love, success, adventure. Once plugged in, you won't know it's a simulation. Would you plug in for life?",
+          c1: "Yes, plug me in (happiness is what matters)",
+          r1: "<strong>Hedonistic Intuition:</strong> You value the inner quality of pleasant experience above all. Philosopher Robert Nozick asks: if only feelings matter, why do most people still hesitate?",
+          c2: "No, stay in reality (even with pain)",
+          r2: "<strong>Authenticity Intuition:</strong> You believe we want to <em>actually do</em> things, be real people, and stay in contact with reality—proving that pleasure alone is not the only thing we value."
+        },
+        ne: {
+          title: "अनुभव मेसिन",
+          scenario: "वैज्ञानिकहरूले तपाईंलाई यस्तो मेसिनमा जोड्न प्रस्ताव गर्छन् जसले तपाईंले चाहेजस्तै पूर्ण सुखी जीवन (प्रेम, सफलता, आनन्द) को भर्चुअल अनुभव दिन्छ। जोडिएपछि त्यो नक्कली हो भन्ने तपाईंलाई थाहा हुँदैन। के तपाईं जीवनभरका लागि जोडिनुहुन्छ?",
+          c1: "हो, जोडिने (आनन्द नै मुख्य कुरा हो)",
+          r1: "<strong>सुखवादी दृष्टिकोण:</strong> तपाईंले आन्तरिक सुखद अनुभूतिलाई सर्वोच्च मान्नुभयो। दार्शनिक रोबर्ट नोजिक सोध्छन्: यदि अनुभूति मात्र सबथोक हो भने किन धेरै मानिस हिचकिचाउँछन्?",
+          c2: "होइन, वास्तविकतामै बस्ने (दुःख भए पनि)",
+          r2: "<strong>प्रामाणिकताको दृष्टिकोण:</strong> तपाईं वास्तविक कार्य गर्न र वास्तविक संसारसँग जोडिन चाहनुहुन्छ—यसले प्रमाणित गर्छ कि केवल आनन्द मात्र जीवनको एउटै मूल्य होइन।"
+        }
+      },
+      {
+        en: {
+          title: "Ship of Theseus",
+          scenario: "Over years of sailing, every wooden plank of a historic ship is replaced one by one until none of the original wood remains. Later, someone reassembles all the discarded old planks into a second ship. Which is the real Ship of Theseus?",
+          c1: "The continuously sailed ship (new planks)",
+          r1: "<strong>Continuity of Form & Function:</strong> Identity lies in uninterrupted history, form, and function—much like how human bodies replace cells while remaining the same person.",
+          c2: "The reassembled ship (original planks)",
+          r2: "<strong>Material Identity:</strong> Identity is tied to the original physical matter. This paradox challenges us to define what 'sameness' really means for objects and people."
+        },
+        ne: {
+          title: "थिसियसको जहाज",
+          scenario: "वर्षौंको यात्रामा एउटा ऐतिहासिक जहाजका सबै काठका फल्याक एक-एक गरी फेरिन्छन्। पछि कसैले ती पुराना फालिएका फल्याक जोडेर अर्को जहाज बनाउँछ। वास्तविक 'थिसियसको जहाज' कुन हो?",
+          c1: "निरन्तर चलिरहेको जहाज (नयाँ फल्याक भएको)",
+          r1: "<strong>रूप र निरन्तरताको सिद्धान्त:</strong> पहिचान निरन्तर इतिहास र कार्यमा हुन्छ—जसरी मानव शरीरका कोष बदलिँदा पनि व्यक्ति उही रहन्छ।",
+          c2: "पुराना फल्याक जोडेर बनाइएको जहाज",
+          r2: "<strong>भौतिक पहिचानको सिद्धान्त:</strong> पहिचान मूल भौतिक पदार्थसँग जोडिएको हुन्छ। यो विरोधाभासले 'उही हुनु' को वास्तविक अर्थ के हो भनी सोच्न बाध्य पार्छ।"
+        }
+      },
+      {
+        en: {
+          title: "Veil of Ignorance",
+          scenario: "Imagine designing the rules of a brand-new society from behind a 'Veil of Ignorance'—you don't know if you will be born rich or poor, healthy or disabled, majority or minority. What system do you design?",
+          c1: "Protect the worst-off & guarantee basic rights",
+          r1: "<strong>Rawlsian Justice as Fairness:</strong> John Rawls argued rational people behind the veil ensure equal basic liberties and allow inequalities only when they benefit the least advantaged.",
+          c2: "Maximize total wealth & reward high achievers",
+          r2: "<strong>Risk-Tolerant / Meritocratic View:</strong> You are willing to gamble on ending up disadvantaged in exchange for higher potential rewards. Critics ask: is it fair to gamble with people's basic dignity?"
+        },
+        ne: {
+          title: "अज्ञानताको पर्दा",
+          scenario: "कल्पना गर्नुहोस् तपाईं 'अज्ञानताको पर्दा' पछाडिबाट नयाँ समाजको नियम बनाउँदै हुनुहुन्छ—तपाईं धनी वा गरिब, स्वस्थ वा अपांग, बहुसंख्यक वा अल्पसंख्यक के भएर जन्मनुहुन्छ भन्ने तपाईंलाई थाहा छैन। कस्तो समाज बनाउनुहुन्छ?",
+          c1: "कमजोर वर्गको सुरक्षा र आधारभूत अधिकार सुनिश्चित गर्ने",
+          r1: "<strong>जोन रल्सको 'न्याय नै निष्पक्षता':</strong> रल्सका अनुसार यस्तो अवस्थामा विवेकशील व्यक्तिले सबैको समान स्वतन्त्रता र सबैभन्दा कमजोर वर्गलाई फाइदा पुग्ने प्रणाली छान्छ।",
+          c2: "कुल सम्पत्ति र प्रतिस्पर्धात्मक पुरस्कार अधिकतम बनाउने",
+          r2: "<strong>जोखिम-सहनशील / योग्यतावादी दृष्टिकोण:</strong> तपाईं बढी अवसरका लागि तल पर्ने जोखिम उठाउन तयार हुनुहुन्छ। आलोचक सोध्छन्: के मानिसको आधारभूत मर्यादामा दाउ लगाउनु उचित हो?"
+        }
+      }
+    ];
+
+    /* ========================
+       7. QUIZ, LENSES, FALLACIES, STEPS
+    ======================== */
+    const QUIZ_DATA = [
+      {
+        en: { q: "Which branch of philosophy primarily studies the nature, sources, and limits of knowledge?", opts: ["Aesthetics", "Epistemology", "Metaphysics", "Ethics"], ans: 1, exp: "Epistemology comes from Greek 'episteme' (knowledge) and examines truth, belief, and justification." },
+        ne: { q: "दर्शनशास्त्रको कुन शाखाले मुख्यतया ज्ञानको प्रकृति, स्रोत र सीमाको अध्ययन गर्छ?", opts: ["सौन्दर्यशास्त्र", "ज्ञानमीमांसा", "तत्त्वमीमांसा", "नीतिशास्त्र"], ans: 1, exp: "ज्ञानमीमांसा (Epistemology) ले सत्य, विश्वास, प्रमाण र ज्ञानको वैधताको अध्ययन गर्छ।" }
+      },
+      {
+        en: { q: "According to Karl Popper, what is a key mark of a scientific theory?", opts: ["Everyone agrees with it", "It is falsifiable (testable against counter-evidence)", "It is over 100 years old", "It uses complex jargon"], ans: 1, exp: "Popper argued that a scientific claim must make risky predictions that could, in principle, be proven false." },
+        ne: { q: "कार्ल पपरका अनुसार वैज्ञानिक सिद्धान्तको मुख्य पहिचान के हो?", opts: ["सबैले त्यसमा सहमति जनाउनु", "त्यो असत्य प्रमाणित हुन सक्ने (Falsifiable) हुनु", "त्यो १०० वर्ष पुरानो हुनु", "त्यसमा कठिन शब्द हुनु"], ans: 1, exp: "पपरका अनुसार वैज्ञानिक सिद्धान्तले यस्ता परीक्षणयोग्य भविष्यवाणी गर्नुपर्छ जसलाई प्रमाणद्वारा गलत सावित गर्ने सम्भावना होस्।" }
+      },
+      {
+        en: { q: "Which ethical framework focuses primarily on cultivating good character traits like courage and honesty?", opts: ["Virtue Ethics", "Utilitarianism", "Nihilism", "Formalism"], ans: 0, exp: "Virtue Ethics (associated with Aristotle) focuses on becoming a good person rather than only calculating outcomes or rules." },
+        ne: { q: "कुन नैतिक दृष्टिकोणले साहस, इमानदारी र विवेकजस्ता असल चरित्र निर्माणमा मुख्य जोड दिन्छ?", opts: ["सद्गुण नीतिशास्त्र", "उपयोगितावाद", "शून्यवाद", "औपचारिकतावाद"], ans: 0, exp: "अरस्तूसँग जोडिएको सद्गुण नीतिशास्त्र (Virtue Ethics) ले परिणाम वा नियमभन्दा असल चरित्र निर्माणमा जोड दिन्छ।" }
+      },
+      {
+        en: { q: "In Eastern philosophy, what does the Jain principle of 'Anekantavada' teach?", opts: ["Only one viewpoint can ever be true", "Reality is complex and has many valid perspectives", "Material wealth is the highest good", "Logic cannot be trusted"], ans: 1, exp: "Anekantavada (many-sidedness) encourages intellectual humility by recognizing that complex truth has multiple facets." },
+        ne: { q: "पूर्वीय दर्शनमा जैन सिद्धान्त 'अनेकान्तवाद' ले के सिकाउँछ?", opts: ["एउटै दृष्टिकोण मात्र सत्य हुन्छ", "वास्तविकता जटिल छ र यसका अनेक पक्ष हुन्छन्", "भौतिक सम्पत्ति नै सर्वोच्च लक्ष्य हो", "तर्कमा विश्वास गर्नु हुँदैन"], ans: 1, exp: "अनेकान्तवादले सत्यका बहुआयामिक पक्ष हुन्छन् भनी बौद्धिक विनम्रता सिकाउँछ।" }
+      },
+      {
+        en: { q: "What is the main question behind John Searle's 'Chinese Room' thought experiment?", opts: ["Whether machines truly understand meaning or only manipulate symbols", "Whether time flows backward", "Whether beauty is objective", "Whether democracy is fair"], ans: 0, exp: "Searle argued that following syntactic rules (syntax) is not the same as genuinely understanding meaning (semantics)." },
+        ne: { q: "जोन सर्लको 'चिनियाँ कोठा' विचार प्रयोगको मुख्य प्रश्न के हो?", opts: ["मेसिनले अर्थ साँच्चै बुझ्छ कि केवल संकेत प्रशोधन गर्छ?", "के समय पछाडि बग्छ?", "के सौन्दर्य वस्तुपरक हुन्छ?", "के लोकतन्त्र न्यायपूर्ण छ?"], ans: 0, exp: "सर्लका अनुसार केवल नियमअनुसार संकेत मिलाउनु (Syntax) र अर्थ बुझ्नु (Semantics) एउटै कुरा होइन।" }
+      }
+    ];
+
+    const LENS_DATA = {
+      util: {
+        en: "<strong>Consequences (Utilitarianism):</strong> Weigh the total well-being affected. Keeping the marks helps one student slightly, but undermines grading fairness, erodes trust, and may harm students competing for scholarships. Reporting likely produces better long-term trust and fairness.",
+        ne: "<strong>परिणाम (उपयोगितावाद):</strong> सबैमा पर्ने समग्र प्रभाव हेर्नुहोस्। बढी अंक राख्दा एक विद्यार्थीलाई फाइदा होला, तर मूल्यांकनको निष्पक्षता र विश्वासमा असर पर्छ। गल्ती बताउँदा दीर्घकालीन निष्पक्षता र विश्वास बलियो हुन्छ।"
+      },
+      deon: {
+        en: "<strong>Duty (Deontology):</strong> Ask: 'Could I want everyone to hide grading errors whenever it benefits them?' If not, honesty is a universal duty—the student should report the mistake regardless of the personal cost.",
+        ne: "<strong>कर्तव्य (कर्तव्यशास्त्र):</strong> सोध्नुहोस्: 'के म सबैले फाइदा हुँदा गल्ती लुकाऊन् भन्ने चाहन्छु?' होइन भने इमानदारी सार्वभौम कर्तव्य हो—व्यक्तिगत घाटा भए पनि गल्ती बताउनु पर्छ।"
+      },
+      virtue: {
+        en: "<strong>Character (Virtue Ethics):</strong> Ask what an honest, fair, and courageous person would do. Reporting the error strengthens integrity and builds the habit of earning success genuinely.",
+        ne: "<strong>चरित्र (सद्गुण नीतिशास्त्र):</strong> इमानदार, न्यायप्रेमी र साहसी व्यक्तिले के गर्थ्यो? गल्ती बताउँदा आत्म-निष्ठा बलियो हुन्छ र मेहनतको कमाइमा गर्व गर्ने बानी बस्छ।"
+      }
+    };
+
+    const FALLACY_DATA = [
+      {
+        en: { q: "“You shouldn't listen to her argument about climate policy—she doesn't even own a car!”", opts: ["Ad Hominem", "Slippery Slope", "Appeal to Popularity"], ans: 0, exp: "Ad Hominem attacks the person's personal traits instead of addressing the truth of their argument." },
+        ne: { q: "“जलवायु नीतिबारे उनको तर्क नसुन्नुहोस्—उनीसँग त आफ्नै गाडी पनि छैन!”", opts: ["व्यक्तिगत आक्षेप (Ad Hominem)", "चिप्लो ओरालो (Slippery Slope)", "लोकप्रियताको दुहाइ"], ans: 0, exp: "यहाँ तर्कको गुणदोष हेर्नुको सट्टा वक्ताको व्यक्तिगत अवस्था देखाएर तर्क खारेज गरिएको छ।" }
+      },
+      {
+        en: { q: "“Millions of people share this health tip online every day, so it must be scientifically true.”", opts: ["Straw Man", "Appeal to Popularity", "False Dilemma"], ans: 1, exp: "Appeal to Popularity (Ad Populum) assumes a claim is true merely because many people believe it." },
+        ne: { q: "“लाखौँ मानिसले अनलाइनमा यो स्वास्थ्य टिप्स सेयर गरिरहेका छन्, त्यसैले यो पक्कै वैज्ञानिक रूपमा सही छ।”", opts: ["परालको पुतला (Straw Man)", "लोकप्रियताको दुहाइ (Ad Populum)", "झूटा विकल्प"], ans: 1, exp: "धेरै मानिसले मान्दैमा वा सेयर गर्दैमा कुनै कुरा सत्य प्रमाणित हुँदैन।" }
+      },
+      {
+        en: { q: "“Either we ban smartphones completely from schools, or students will never learn anything.”", opts: ["False Dilemma", "Circular Reasoning", "Hasty Generalization"], ans: 0, exp: "False Dilemma presents only two extreme options when reasonable middle grounds exist." },
+        ne: { q: "“कि त विद्यालयमा स्मार्टफोन पूर्ण रूपमा प्रतिबन्ध लगाउनुपर्छ, नत्र विद्यार्थीले कहिल्यै केही सिक्ने छैनन्।”", opts: ["झूटा विकल्प (False Dilemma)", "चक्रिय तर्क", "हतारको सामान्यीकरण"], ans: 0, exp: "यहाँ बीचका व्यावहारिक विकल्पहरू हुँदाहुँदै केवल दुई चरम विकल्प मात्र देखाइएको छ।" }
+      }
+    ];
+
+    const STEPS_DATA = [
+      { en: ["State the question", "Define the issue clearly. Avoid vague or emotionally loaded wording."], ne: ["प्रश्न स्पष्ट पार्नुहोस्", "विषयलाई स्पष्ट परिभाषित गर्नुहोस्। अस्पष्ट वा पक्षपाती शब्द नचलाउनुहोस्।"] },
+      { en: ["Identify assumptions", "Ask what hidden beliefs must be true for the claim to make sense."], ne: ["लुकेका मान्यता चिन्नुहोस्", "कुनै दाबी सही हुन कुन आधारभूत कुरा मानिएको छ पत्ता लगाउनुहोस्।"] },
+      { en: ["Examine the reasons", "Look closely at evidence, definitions, logic, and real examples."], ne: ["प्रमाण र तर्क जाँच्नुहोस्", "तथ्य, परिभाषा, तर्कको कडी र व्यावहारिक उदाहरण हेर्नुहोस्।"] },
+      { en: ["Consider other views", "Understand the strongest arguments on the opposite side (Steel-manning)."], ne: ["फरक दृष्टिकोण बुझ्नुहोस्", "विपरीत पक्षको सबैभन्दा बलियो तर्क इमानदारीपूर्वक बुझ्नुहोस्।"] },
+      { en: ["Test counterarguments", "Look for exceptions, contradictions, and unintended consequences."], ne: ["प्रति-तर्कको परीक्षण गर्नुहोस्", "अपवाद, विरोधाभास र अनपेक्षित परिणामहरू खोज्नुहोस्।"] },
+      { en: ["Reach a reasoned view", "Explain what you conclude, why, and what evidence could change your mind."], ne: ["विवेकपूर्ण निष्कर्षमा पुग्नुहोस्", "आफ्नो निष्कर्ष, त्यसको कारण र विचार बदल्न सक्ने अवस्था स्पष्ट पार्नुहोस्।"] }
+    ];
+
+    /* ========================
+       8. STATE & PERSISTENCE
+    ======================== */
+    let lang = localStorage.getItem('phil-lang') || 'en';
+    let explored = new Set(JSON.parse(localStorage.getItem('phil-explored') || '[]'));
+    let activeCat = 'all';
+    let activeHist = 'all';
+    let qodIdx = 0;
+    let labIdx = 0;
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let activeLens = 'util';
+    let fallacyIdx = 0;
+    let openModalId = null;
+
+    /* ========================
+       9. RENDER FUNCTIONS
+    ======================== */
+    function t(key) { return UI[lang][key] || UI.en[key] || key; }
+
+    function applyStaticTranslations() {
+      document.body.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.getElementById('topicSearch').placeholder = t('search_placeholder');
+      document.getElementById('jBelief').placeholder = t('j_belief_ph');
+      document.getElementById('jCounter').placeholder = t('j_counter_ph');
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langNe').classList.toggle('active', lang === 'ne');
+      updateExploredCounter();
+    }
+
+    function updateExploredCounter() {
+      const txt = lang === 'ne'
+        ? `✓ ${explored.size} / १५ अध्ययन गरियो`
+        : `✓ ${explored.size} / 15 Explored`;
+      document.getElementById('exploredCounter').textContent = txt;
+    }
+
+    function renderQOD() {
+      const item = QOD_DATA[qodIdx];
+      document.getElementById('dailyQuestion').textContent = item[lang];
+      document.getElementById('qodIndex').textContent = `${qodIdx + 1} / ${QOD_DATA.length}`;
+      const reply = document.getElementById('socraticReply');
+      reply.classList.remove('show');
+      reply.textContent = '';
+      document.querySelectorAll('.stance-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function renderFields() {
+      const grid = document.getElementById('categoryGrid');
+      const query = document.getElementById('topicSearch').value.trim().toLowerCase();
+      grid.innerHTML = '';
+      let visible = 0;
+
+      FIELDS.forEach(f => {
+        const d = f[lang];
+        const searchPool = (
+          f.en.title + ' ' + f.en.short + ' ' + f.en.topics.join(' ') + ' ' + f.en.thinkers + ' ' +
+          f.ne.title + ' ' + f.ne.short + ' ' + f.ne.topics.join(' ') + ' ' + f.ne.thinkers
+        ).toLowerCase();
+
+        const catMatch = activeCat === 'all' || f.cat === activeCat;
+        const textMatch = !query || searchPool.includes(query);
+        if (!catMatch || !textMatch) return;
+
+        visible++;
+        const isDone = explored.has(f.id);
+        const card = document.createElement('article');
+        card.className = 'category-card' + (isDone ? ' explored' : '');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-icon">${f.icon}</span>
+            <div class="card-title-wrap">
+              <h3>${d.title}</h3>
+              ${isDone ? `<span class="explored-badge">✓ ${t('explored_label')}</span>` : ''}
+            </div>
+          </div>
+          <p>${d.short}</p>
+          <ul class="topic-list">${d.topics.slice(0, 5).map(tp => `<li>${tp}</li>`).join('')}</ul>
+          <div class="card-footer">
+            <span class="tiny-note">${d.topics.length} ${lang === 'ne' ? 'विषयहरू' : 'topics'}</span>
+            <span class="card-link">${t('explore_btn')}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openFieldModal(f.id));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFieldModal(f.id); } });
+        grid.appendChild(card);
+      });
+
+      document.getElementById('resultCount').textContent = lang === 'ne'
+        ? `${visible} / १५ क्षेत्रहरू`
+        : `${visible} of 15 fields`;
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function openFieldModal(id) {
+      openModalId = id;
+      const f = FIELDS.find(x => x.id === id);
+      if (!f) return;
+      const d = f[lang];
+      const isDone = explored.has(id);
+
+      document.getElementById('modalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px; padding-right:36px;">
+          <span class="card-icon" style="width:52px; height:52px; font-size:1.6rem;">${f.icon}</span>
+          <div>
+            <span class="eyebrow">${lang === 'ne' ? 'क्षेत्र' : 'FIELD'} ${String(f.num).padStart(2, '0')}</span>
+            <h2 id="modalTitle" style="margin:2px 0 0; font-size:1.45rem;">${d.title}</h2>
+          </div>
+        </div>
+        <p style="color:var(--muted); margin:16px 0 0;">${d.overview}</p>
+
+        <div class="modal-section">
+          <h4>${t('modal_core_q')}</h4>
+          <div class="callout"><strong>${d.coreQ}</strong></div>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('modal_topics')}</h4>
+          <ul class="topic-list">${d.topics.map(tp => `<li>${tp}</li>`).join('')}</ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('modal_thinkers')}</h4>
+          <p style="margin:0; color:var(--muted); font-size:0.93rem;">${d.thinkers}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('modal_reflect')}</h4>
+          <p style="margin:0; color:var(--text); font-size:0.93rem;">💡 ${d.reflect}</p>
+        </div>
+
+        <div style="margin-top:22px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'}" id="toggleExploreBtn">
+            ${isDone ? t('marked_explored') : t('mark_explored')}
+          </button>
+          <span class="tiny-note">${lang === 'ne' ? 'तपाईंको प्रगति ब्राउजरमा सुरक्षित हुन्छ।' : 'Your progress is saved locally.'}</span>
+        </div>
+      `;
+
+      document.getElementById('toggleExploreBtn').addEventListener('click', () => {
+        if (explored.has(id)) explored.delete(id); else explored.add(id);
+        localStorage.setItem('phil-explored', JSON.stringify([...explored]));
+        updateExploredCounter();
+        renderFields();
+        openFieldModal(id);
+      });
+
+      document.getElementById('fieldModal').classList.add('open');
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = HISTORY_DATA
+        .filter(row => activeHist === 'all' || row.trad === activeHist)
+        .map(row => `<tr><td>${row[lang][0]}</td><td>${row[lang][1]}</td><td>${row[lang][2]}</td></tr>`)
+        .join('');
+    }
+
+    function renderBeliefs() {
+      const grid = document.getElementById('beliefsGrid');
+      grid.innerHTML = BELIEFS_DATA.map((b, i) => {
+        const d = b[lang];
+        return `
+          <article class="question-card">
+            <div class="panel-label">${d.tag}</div>
+            <h3>${d.q}</h3>
+            <p>${d.p}</p>
+            <div style="margin-top:auto;">
+              <button class="btn btn-secondary btn-sm belief-toggle" type="button" data-idx="${i}">${t('examine_btn')}</button>
+              <div class="answer-box" id="beliefBox-${i}">${d.a}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.belief-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById(`beliefBox-${btn.dataset.idx}`);
+          const open = box.classList.toggle('show');
+          btn.textContent = open ? t('hide_btn') : t('examine_btn');
+        });
+      });
+    }
+
+    function renderLab() {
+      const tabs = document.getElementById('labTabs');
+      tabs.innerHTML = LAB_DATA.map((item, idx) =>
+        `<button type="button" class="lab-tab ${idx === labIdx ? 'active' : ''}" data-idx="${idx}">${item[lang].title}</button>`
+      ).join('');
+
+      tabs.querySelectorAll('.lab-tab').forEach(btn => {
+        btn.addEventListener('click', () => { labIdx = Number(btn.dataset.idx); renderLab(); });
+      });
+
+      const d = LAB_DATA[labIdx][lang];
+      const content = document.getElementById('labContent');
+      content.innerHTML = `
+        <h3 style="margin:4px 0 8px; font-size:1.3rem;">${d.title}</h3>
+        <p style="color:var(--muted); margin:0;">${d.scenario}</p>
+        <div class="lab-choices">
+          <button type="button" class="lab-choice" data-choice="1">A. ${d.c1}</button>
+          <button type="button" class="lab-choice" data-choice="2">B. ${d.c2}</button>
+        </div>
+        <div class="answer-box" id="labFeedback"></div>
+      `;
+
+      content.querySelectorAll('.lab-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          content.querySelectorAll('.lab-choice').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const fb = document.getElementById('labFeedback');
+          fb.innerHTML = btn.dataset.choice === '1' ? d.r1 : d.r2;
+          fb.classList.add('show');
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const q = QUIZ_DATA[quizIdx][lang];
+      document.getElementById('quizProgress').textContent = lang === 'ne'
+        ? `प्रश्न ${quizIdx + 1} / ${QUIZ_DATA.length}`
+        : `Question ${quizIdx + 1} of ${QUIZ_DATA.length}`;
+      document.getElementById('quizScore').textContent = lang === 'ne'
+        ? `अंक: ${quizScore}`
+        : `Score: ${quizScore}`;
+      document.getElementById('quizQuestion').textContent = q.q;
+
+      const optWrap = document.getElementById('quizOptions');
+      const fb = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const restartBtn = document.getElementById('quizRestartBtn');
+
+      fb.classList.remove('show');
+      nextBtn.style.display = 'none';
+      restartBtn.style.display = 'none';
+      quizAnswered = false;
+
+      optWrap.innerHTML = q.opts.map((o, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join('');
+      optWrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = Number(btn.dataset.i);
+          const isCorrect = chosen === q.ans;
+          if (isCorrect) quizScore++;
+
+          optWrap.querySelectorAll('button').forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === q.ans) b.classList.add('correct');
+            else if (idx === chosen) b.classList.add('wrong');
+          });
+
+          const prefix = isCorrect
+            ? (lang === 'ne' ? '✓ सही उत्तर! ' : '✓ Correct! ')
+            : (lang === 'ne' ? '✕ मिलेन। ' : '✕ Not quite. ');
+          fb.innerHTML = `<strong>${prefix}</strong>${q.exp}`;
+          fb.classList.add('show');
+          document.getElementById('quizScore').textContent = lang === 'ne' ? `अंक: ${quizScore}` : `Score: ${quizScore}`;
+
+          if (quizIdx < QUIZ_DATA.length - 1) nextBtn.style.display = 'inline-flex';
+          else restartBtn.style.display = 'inline-flex';
+        });
+      });
+    }
+
+    function renderLens() {
+      document.getElementById('lensOutput').innerHTML = LENS_DATA[activeLens][lang];
+      document.querySelectorAll('#lensButtons .pill').forEach(b => b.classList.toggle('active', b.dataset.lens === activeLens));
+    }
+
+    function renderFallacy() {
+      const f = FALLACY_DATA[fallacyIdx][lang];
+      document.getElementById('fallacyQuote').textContent = f.q;
+      const optWrap = document.getElementById('fallacyOptions');
+      const fb = document.getElementById('fallacyFeedback');
+      fb.classList.remove('show');
+
+      optWrap.innerHTML = f.opts.map((o, i) => `<button type="button" class="pill" data-i="${i}">${o}</button>`).join('');
+      optWrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isRight = Number(btn.dataset.i) === f.ans;
+          optWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const prefix = isRight
+            ? (lang === 'ne' ? '✓ सही पहिचान! ' : '✓ Spot on! ')
+            : (lang === 'ne' ? '✕ फेरि सोच्नुहोस्। ' : '✕ Try again. ');
+          fb.innerHTML = `<strong>${prefix}</strong>${f.exp}`;
+          fb.classList.add('show');
+        });
+      });
+    }
+
+    function renderSteps() {
+      document.getElementById('stepsGrid').innerHTML = STEPS_DATA.map(s =>
+        `<div class="step"><strong>${s[lang][0]}</strong><span>${s[lang][1]}</span></div>`
+      ).join('');
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderQOD();
+      renderFields();
+      renderHistory();
+      renderBeliefs();
+      renderLab();
+      renderQuiz();
+      renderLens();
+      renderFallacy();
+      renderSteps();
+      if (openModalId) openFieldModal(openModalId);
+    }
+
+    /* ========================
+       10. EVENT LISTENERS
+    ======================== */
+    // Language Switch
+    document.getElementById('langEn').addEventListener('click', () => {
+      if (lang === 'en') return;
+      lang = 'en'; localStorage.setItem('phil-lang', lang); renderAll();
+    });
+    document.getElementById('langNe').addEventListener('click', () => {
+      if (lang === 'ne') return;
+      lang = 'ne'; localStorage.setItem('phil-lang', lang); renderAll();
+    });
+
+    // Theme Switch
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('philosophy-theme') === 'dark') document.body.classList.add('dark');
+    const syncThemeIcon = () => { themeToggle.textContent = document.body.classList.contains('dark') ? '☀' : '☾'; };
+    syncThemeIcon();
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('philosophy-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      syncThemeIcon();
+    });
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progressBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    // Socratic QOD
+    document.getElementById('nextQuestion').addEventListener('click', () => {
+      qodIdx = (qodIdx + 1) % QOD_DATA.length;
+      renderQOD();
+    });
+    document.querySelectorAll('.stance-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stance-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const reply = document.getElementById('socraticReply');
+        reply.textContent = QOD_DATA[qodIdx].replies[btn.dataset.stance][lang];
+        reply.classList.add('show');
+      });
+    });
+
+    // Search & Category Filters
+    document.getElementById('topicSearch').addEventListener('input', renderFields);
+    document.querySelectorAll('#categoryFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderFields();
+      });
+    });
+
+    // History Filters
+    document.querySelectorAll('#historyFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#historyFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeHist = btn.dataset.trad;
+        renderHistory();
+      });
+    });
+
+    // Modal Close
+    const closeFieldModal = () => {
+      document.getElementById('fieldModal').classList.remove('open');
+      openModalId = null;
+    };
+    document.getElementById('closeModal').addEventListener('click', closeFieldModal);
+    document.getElementById('fieldModal').addEventListener('click', e => {
+      if (e.target.id === 'fieldModal') closeFieldModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && openModalId) closeFieldModal(); });
+
+    // Quiz Controls
+    document.getElementById('quizNextBtn').addEventListener('click', () => { quizIdx++; renderQuiz(); });
+    document.getElementById('quizRestartBtn').addEventListener('click', () => { quizIdx = 0; quizScore = 0; renderQuiz(); });
+
+    // Ethical Dilemma Lenses
+    document.querySelectorAll('#lensButtons .pill').forEach(btn => {
+      btn.addEventListener('click', () => { activeLens = btn.dataset.lens; renderLens(); });
+    });
+
+    // Fallacy Spotter
+    document.getElementById('nextFallacyBtn').addEventListener('click', () => {
+      fallacyIdx = (fallacyIdx + 1) % FALLACY_DATA.length;
+      renderFallacy();
+    });
+
+    // Personal Inquiry Workbench (Local Storage)
+    const jBelief = document.getElementById('jBelief');
+    const jCounter = document.getElementById('jCounter');
+    const jStatus = document.getElementById('journalStatus');
+    jBelief.value = localStorage.getItem('phil-j-belief') || '';
+    jCounter.value = localStorage.getItem('phil-j-counter') || '';
+
+    const saveJournal = () => {
+      localStorage.setItem('phil-j-belief', jBelief.value);
+      localStorage.setItem('phil-j-counter', jCounter.value);
+      jStatus.textContent = t('journal_saved');
+    };
+    jBelief.addEventListener('input', saveJournal);
+    jCounter.addEventListener('input', saveJournal);
+    document.getElementById('clearJournal').addEventListener('click', () => {
+      jBelief.value = ''; jCounter.value = '';
+      localStorage.removeItem('phil-j-belief');
+      localStorage.removeItem('phil-j-counter');
+      jStatus.textContent = '';
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderAll();
+  </script>
+</body>
+</html>

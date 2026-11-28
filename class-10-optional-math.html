@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nebula" data-lang="both">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 SEE Optional Mathematics (CDC 2078) | SITIKHU LEARNING PORTAL</title>
+
+  <!-- Google Fonts (Latin + Devanagari) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Portal Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Advanced Optional Math Bilingual & Specification Grid Styles (with Standalone Fallback) -->
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0f172a;
+      --surface-glass: rgba(15, 23, 42, 0.74);
+      --surface-card: rgba(30, 41, 59, 0.56);
+      --surface-hover: rgba(51, 65, 85, 0.68);
+      --border-glass: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #ec4899;
+      --accent-2: #38bdf8;
+      --accent-3: #a855f7;
+      --accent-ok: #10b981;
+      --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-display: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    [data-theme="aurora"] {
+      --bg-primary: #04131c;
+      --bg-secondary: #082433;
+      --surface-glass: rgba(8, 36, 51, 0.76);
+      --surface-card: rgba(12, 53, 71, 0.55);
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-3: #818cf8;
+    }
+
+    [data-theme="sunset"] {
+      --bg-primary: #170a1c;
+      --bg-secondary: #26102b;
+      --surface-glass: rgba(38, 16, 43, 0.76);
+      --surface-card: rgba(59, 23, 66, 0.55);
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --accent-3: #c084fc;
+    }
+
+    [data-theme="crystal"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-hover: rgba(241, 245, 249, 0.96);
+      --border-glass: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #db2777;
+      --accent-2: #0284c7;
+      --accent-3: #7c3aed;
+      --accent-ok: #059669;
+      --shadow-lg: 0 14px 30px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.22;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--accent); top: -120px; left: -100px; }
+    .orb-2 { width: 380px; height: 380px; background: var(--accent-2); bottom: -100px; right: -80px; }
+    .orb-3 { width: 300px; height: 300px; background: var(--accent-3); top: 42%; left: 52%; }
+
+    .glass-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover { color: var(--text-main); }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+    }
+    .theme-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .theme-dot {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-dot[data-set-theme="nebula"] { background: #ec4899; }
+    .theme-dot[data-set-theme="aurora"] { background: #2dd4bf; }
+    .theme-dot[data-set-theme="sunset"] { background: #fb7185; }
+    .theme-dot[data-set-theme="crystal"] { background: #e2e8f0; border-color: #94a3b8; }
+    .theme-dot.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+    /* Bilingual Visibility Rules */
+    html[data-lang="en"] .t-ne { display: none !important; }
+    html[data-lang="ne"] .t-en { display: none !important; }
+    html[data-lang="both"] .t-ne.inline-sep::before {
+      content: " • ";
+      opacity: 0.55;
+      font-weight: 400;
+    }
+    html[data-lang="both"] .t-ne.block-sub {
+      display: block;
+      margin-top: 0.15rem;
+      opacity: 0.88;
+      font-size: 0.92em;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .glass-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .crumb.current { color: var(--accent); font-weight: 600; }
+
+    .hero-panel {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(236, 72, 153, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      margin-bottom: 0.75rem;
+    }
+    .hero-panel h2 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.2;
+    }
+    .hero-panel p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .progress-widget {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transition: width 0.35s ease;
+    }
+
+    .workspace-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 0.85rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border-glass);
+      background: var(--surface-card);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tab-btn:hover { color: var(--text-main); border-color: var(--accent); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      background: var(--surface-card);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+    .filter-pill {
+      border: 1px solid var(--border-glass);
+      background: var(--surface-card);
+      color: var(--text-muted);
+      padding: 0.4rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover { border-color: var(--accent); color: var(--text-main); }
+    .filter-pill.active {
+      background: rgba(236, 72, 153, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .meta-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+    .unit-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .unit-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-glow, var(--accent));
+      opacity: 0.85;
+    }
+    .unit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-glow, var(--accent));
+      box-shadow: var(--shadow-lg);
+    }
+    .unit-card.completed {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface-card));
+    }
+    .unit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .unit-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .unit-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(236, 72, 153, 0.14);
+      color: var(--card-glow, var(--accent));
+      border: 1px solid rgba(236, 72, 153, 0.35);
+    }
+    .unit-domain-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+    }
+
+    .complete-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .complete-toggle input {
+      accent-color: var(--accent-ok);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .unit-topics {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .unit-details {
+      margin-top: auto;
+      border-top: 1px dashed var(--border-glass);
+      padding-top: 0.65rem;
+    }
+    .unit-details summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .unit-details summary::-webkit-details-marker { display: none; }
+    .formula-box {
+      margin-top: 0.6rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border-glass);
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+    [data-theme="crystal"] .formula-box { background: rgba(226, 232, 240, 0.55); }
+    .formula-box code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+
+    .unit-content-slot {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed var(--border-glass);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .spec-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .spec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .spec-header h3 {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+    }
+    .spec-header p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 780px;
+    }
+    table.spec-table th, table.spec-table td {
+      padding: 0.65rem 0.6rem;
+      border: 1px solid var(--border-glass);
+      text-align: center;
+    }
+    table.spec-table thead th {
+      background: rgba(236, 72, 153, 0.14);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    table.spec-table tbody tr {
+      background: var(--surface-card);
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+    table.spec-table tbody tr:hover {
+      background: var(--surface-hover);
+    }
+    table.spec-table td.left-align, table.spec-table th.left-align {
+      text-align: left;
+      padding-left: 0.9rem;
+    }
+    table.spec-table tfoot td {
+      background: rgba(56, 189, 248, 0.14);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .marks-highlight {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .cognitive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .cog-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .cog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+    }
+    .cog-pct {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .cog-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .cog-bar > span { display: block; height: 100%; border-radius: 999px; }
+
+    .domain-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-top: 1rem;
+    }
+    .d-bar-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 115px;
+      align-items: center;
+      gap: 1rem;
+    }
+    @media (max-width: 680px) {
+      .d-bar-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+    .d-bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+    .d-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .glass-footer {
+      border-top: 1px solid var(--border-glass);
+      background: var(--surface-glass);
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .footer-inner p { margin: 0.25rem 0; }
+    .author-name { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="glass-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" style="text-decoration:none;color:inherit;" title="Return to Home">
+        <div class="brand-logo">S</div>
+        <div class="brand-text">
+          <h1>SITIKHU LEARNING PORTAL</h1>
+          <span>Mathematics &bull; Psychology &bull; Philosophy</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button class="lang-btn" data-set-lang="en" title="English Only">EN</button>
+          <button class="lang-btn" data-set-lang="ne" title="नेपाली मात्र">नेपाली</button>
+          <button class="lang-btn active" data-set-lang="both" title="Both English & Nepali">Both / दुवै</button>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Theme Selector">
+          <span class="theme-label">Theme:</span>
+          <button class="theme-dot active" data-set-theme="nebula" title="Cosmic Nebula"></button>
+          <button class="theme-dot" data-set-theme="aurora" title="Aurora Frost"></button>
+          <button class="theme-dot" data-set-theme="sunset" title="Royal Sunset"></button>
+          <button class="theme-dot" data-set-theme="crystal" title="Crystal Light"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-bar" aria-label="Breadcrumb">
+      <a class="glass-btn back-btn" href="index.html#mathematics">
+        &larr; <span class="t-en">Back to Mathematics</span><span class="t-ne inline-sep">गणितमा फर्कनुहोस्</span>
+      </a>
+      <div class="breadcrumbs">
+        <a class="crumb" href="index.html" style="text-decoration:none;color:inherit;">
+          <span class="t-en">Home</span><span class="t-ne inline-sep">गृहपृष्ठ</span>
+        </a>
+        <span>/</span>
+        <a class="crumb" href="index.html#mathematics" style="text-decoration:none;color:inherit;">
+          <span class="t-en">Mathematics</span><span class="t-ne inline-sep">गणित</span>
+        </a>
+        <span>/</span>
+        <span class="crumb current">
+          <span class="t-en">Class 10 SEE Optional Math</span><span class="t-ne inline-sep">कक्षा १० (SEE) ऐच्छिक गणित</span>
+        </span>
+      </div>
+    </nav>
+
+    <section class="hero-panel">
+      <div class="hero-badge">
+        <span class="t-en">SEE • Optional Mathematics • CDC Nepal 2078</span>
+        <span class="t-ne inline-sep">एस.ई.ई. • ऐच्छिक गणित • पाठ्यक्रम विकास केन्द्र, २०७८</span>
+      </div>
+      <h2>
+        <span class="t-en">📊 Class 10 (SEE) Optional Mathematics</span>
+        <span class="t-ne block-sub">📊 कक्षा १० (SEE) ऐच्छिक गणित — पाठ्यपुस्तक र विशिष्टीकरण तालिका</span>
+      </h2>
+      <p>
+        <span class="t-en">Strictly structured according to the CDC Nepal Grade 10 (SEE) Optional Mathematics Curriculum 2078, Official Textbook (8 Units, 128 Working Hours), and Specification Grid (75 External + 25 Internal Marks).</span>
+        <span class="t-ne block-sub">नेपाल सरकार पाठ्यक्रम विकास केन्द्रको कक्षा १० (SEE) ऐच्छिक गणित पाठ्यक्रम, २०७८, आधिकारिक पाठ्यपुस्तक (८ एकाइ, १२८ कार्यघण्टा) र विशिष्टीकरण तालिका (७५ बाह्य + २५ आन्तरिक) मा पूर्ण रूपमा आधारित।</span>
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">8 / ८</div>
+          <div class="kpi-label">
+            <span class="t-en">CDC Textbook Units</span>
+            <span class="t-ne block-sub">पाठ्यपुस्तक एकाइहरू</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">128 hrs</div>
+          <div class="kpi-label">
+            <span class="t-en">4 Credit Hours (Working Hrs)</span>
+            <span class="t-ne block-sub">४ क्रेडिट आवर (१२८ कार्यघण्टा)</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">75 + 25</div>
+          <div class="kpi-label">
+            <span class="t-en">External (3h) + Internal Marks</span>
+            <span class="t-ne block-sub">बाह्य (७५) + आन्तरिक (२५)</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">25 Qs</div>
+          <div class="kpi-label">
+            <span class="t-en">Groups A, B, C &amp; D</span>
+            <span class="t-ne block-sub">समूह क, ख, ग र घ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-widget">
+        <div class="progress-header">
+          <span>
+            📈 <span class="t-en">Syllabus Completion Tracker</span>
+            <span class="t-ne inline-sep">पाठ्यक्रम अध्ययन प्रगति</span>
+          </span>
+          <span id="progress-stats">0 / 8 Units (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="units-panel" role="tab" aria-selected="true">
+        📚 <span class="t-en">Textbook Units (1–8)</span><span class="t-ne inline-sep">पाठ्यपुस्तक एकाइहरू (१–८)</span>
+      </button>
+      <button class="tab-btn" data-tab="grid-panel" role="tab" aria-selected="false">
+        📊 <span class="t-en">CDC Specification Grid (75+25)</span><span class="t-ne inline-sep">विशिष्टीकरण तालिका (७५+२५)</span>
+      </button>
+      <button class="tab-btn" data-tab="analytics-panel" role="tab" aria-selected="false">
+        🎯 <span class="t-en">Exam Weightage</span><span class="t-ne inline-sep">अङ्कभार विश्लेषण</span>
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: TEXTBOOK UNITS (1–8) ==================== -->
+    <section id="units-panel" class="tab-panel active">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="unit-search" placeholder="Search unit, topic, formula in English or नेपाली..." aria-label="Search Units" />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="domain-filters"></div>
+      <div class="units-grid" id="units-container"></div>
+    </section>
+
+    <!-- ==================== TAB 2: OFFICIAL CDC SPECIFICATION GRID ==================== -->
+    <section id="grid-panel" class="tab-panel">
+      <div class="spec-card">
+        <div class="spec-header">
+          <div>
+            <h3>
+              <span class="t-en">Specification Grid — Grade 10 (SEE) Optional Mathematics (External Written Exam)</span>
+              <span class="t-ne block-sub">विशिष्टीकरण तालिका — कक्षा १० (SEE) ऐच्छिक गणित (बाह्य लिखित परीक्षा)</span>
+            </h3>
+            <p>
+              <span class="t-en">Full Marks: 75 • Pass Marks: 27 (35% NG threshold) • Time: 3 Hours • Working Hours: 128 (4 Credit Hours) • Click any row to view its unit.</span>
+              <span class="t-ne block-sub">पूर्णाङ्क: ७५ • समय: ३ घण्टा • जम्मा कार्यघण्टा: १२८ (४ क्रेडिट आवर) • सम्बन्धित एकाइ हेर्न कुनै पनि पङ्क्तिमा क्लिक गर्नुहोस्।</span>
+            </p>
+          </div>
+          <span class="meta-pill">CDC Nepal Official Grid</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th rowspan="2"><span class="t-en">Unit</span><span class="t-ne block-sub">एकाइ</span></th>
+                <th rowspan="2" class="left-align"><span class="t-en">Content Area</span><span class="t-ne block-sub">विषयक्षेत्र</span></th>
+                <th rowspan="2"><span class="t-en">Working Hrs</span><span class="t-ne block-sub">कार्यघण्टा</span></th>
+                <th><span class="t-en">Knowledge (16%)</span><span class="t-ne block-sub">ज्ञान (१६%)</span></th>
+                <th><span class="t-en">Understanding (24%)</span><span class="t-ne block-sub">बोध (२४%)</span></th>
+                <th><span class="t-en">Application (40%)</span><span class="t-ne block-sub">प्रयोग (४०%)</span></th>
+                <th><span class="t-en">Higher Ability (20%)</span><span class="t-ne block-sub">उच्च दक्षता (२०%)</span></th>
+                <th rowspan="2"><span class="t-en">Total Marks</span><span class="t-ne block-sub">जम्मा अङ्क</span></th>
+              </tr>
+              <tr>
+                <th><span class="t-en">Marks</span><span class="t-ne block-sub">अङ्क</span></th>
+                <th><span class="t-en">Marks</span><span class="t-ne block-sub">अङ्क</span></th>
+                <th><span class="t-en">Marks</span><span class="t-ne block-sub">अङ्क</span></th>
+                <th><span class="t-en">Marks</span><span class="t-ne block-sub">अङ्क</span></th>
+              </tr>
+            </thead>
+            <tbody id="spec-grid-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="left-align">
+                  <span class="t-en">Grand Total (100% of Written Exam)</span>
+                  <span class="t-ne inline-sep">कुल जम्मा (लिखित परीक्षा)</span>
+                </td>
+                <td>128</td>
+                <td>12</td>
+                <td>18</td>
+                <td>30</td>
+                <td>15</td>
+                <td class="marks-highlight">75</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="cognitive-grid">
+          <div class="cog-card">
+            <div class="cog-top">
+              <strong><span class="t-en">Knowledge</span><span class="t-ne block-sub">ज्ञान तह</span></strong>
+              <span class="cog-pct" style="color:#38bdf8;">16%</span>
+            </div>
+            <div class="cog-bar"><span style="width:16%; background:#38bdf8;"></span></div>
+            <small style="color:var(--text-muted);">
+              <span class="t-en">12 Marks (Definitions, formulas, standard properties)</span>
+              <span class="t-ne block-sub">१२ अङ्क (परिभाषा, सूत्र, मानक गुणहरू)</span>
+            </small>
+          </div>
+          <div class="cog-card">
+            <div class="cog-top">
+              <strong><span class="t-en">Understanding</span><span class="t-ne block-sub">बोध तह</span></strong>
+              <span class="cog-pct" style="color:#10b981;">24%</span>
+            </div>
+            <div class="cog-bar"><span style="width:24%; background:#10b981;"></span></div>
+            <small style="color:var(--text-muted);">
+              <span class="t-en">18 Marks (Direct computations, interpretations, short proofs)</span>
+              <span class="t-ne block-sub">१८ अङ्क (सरल गणना, व्याख्या, छोटो प्रमाण)</span>
+            </small>
+          </div>
+          <div class="cog-card">
+            <div class="cog-top">
+              <strong><span class="t-en">Application</span><span class="t-ne block-sub">प्रयोग तह</span></strong>
+              <span class="cog-pct" style="color:#f59e0b;">40%</span>
+            </div>
+            <div class="cog-bar"><span style="width:40%; background:#f59e0b;"></span></div>
+            <small style="color:var(--text-muted);">
+              <span class="t-en">30 Marks (Multi-step problem solving, identities, graphs &amp; theorems)</span>
+              <span class="t-ne block-sub">३० अङ्क (बहुचरणीय समस्या समाधान, प्रमाण र लेखाचित्र)</span>
+            </small>
+          </div>
+          <div class="cog-card">
+            <div class="cog-top">
+              <strong><span class="t-en">Higher Ability</span><span class="t-ne block-sub">उच्च दक्षता</span></strong>
+              <span class="cog-pct" style="color:#a855f7;">20%</span>
+            </div>
+            <div class="cog-bar"><span style="width:20%; background:#a855f7;"></span></div>
+            <small style="color:var(--text-muted);">
+              <span class="t-en">15 Marks (Analysis, synthesis, optimization &amp; justification)</span>
+              <span class="t-ne block-sub">१५ अङ्क (विश्लेषण, संश्लेषण, इष्टतमीकरण र तर्क)</span>
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Internal Evaluation (25 Marks) -->
+      <div class="spec-card">
+        <div class="spec-header">
+          <div>
+            <h3>
+              <span class="t-en">Internal Evaluation Framework (25 Marks)</span>
+              <span class="t-ne block-sub">आन्तरिक मूल्याङ्कन संरचना (२५ अङ्क)</span>
+            </h3>
+            <p>
+              <span class="t-en">Conducted continuously at school level as per Secondary Education Curriculum 2078.</span>
+              <span class="t-ne block-sub">माध्यमिक शिक्षा पाठ्यक्रम, २०७८ अनुसार विद्यालय तहमा निरन्तर सञ्चालन गरिने आन्तरिक मूल्याङ्कन।</span>
+            </p>
+          </div>
+          <span class="meta-pill">25% Weightage</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table" style="min-width:600px;">
+            <thead>
+              <tr>
+                <th><span class="t-en">S.N.</span><span class="t-ne block-sub">क्र.सं.</span></th>
+                <th class="left-align"><span class="t-en">Assessment Area</span><span class="t-ne block-sub">मूल्याङ्कनको आधार</span></th>
+                <th><span class="t-en">Marks</span><span class="t-ne block-sub">अङ्कभार</span></th>
+                <th class="left-align"><span class="t-en">Evaluation Criteria (CDC Guidelines)</span><span class="t-ne block-sub">मूल्याङ्कन मापदण्ड</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="left-align"><strong><span class="t-en">Participation</span><span class="t-ne block-sub">सहभागिता</span></strong></td>
+                <td class="marks-highlight">3</td>
+                <td class="left-align">
+                  <span class="t-en">Attendance and active participation in classroom teaching-learning activities.</span>
+                  <span class="t-ne block-sub">उपस्थिति तथा कक्षागत शिक्षण सिकाइ क्रियाकलापमा सक्रिय सहभागिता।</span>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="left-align"><strong><span class="t-en">Practical &amp; Project Works</span><span class="t-ne block-sub">प्रयोगात्मक तथा परियोजना कार्य</span></strong></td>
+                <td class="marks-highlight">16</td>
+                <td class="left-align">
+                  <span class="t-en">Practical &amp; project works across the 8 content areas (GeoGebra/graphical models, proofs, report &amp; presentation).</span>
+                  <span class="t-ne block-sub">८ वटै विषयक्षेत्र समेट्ने प्रयोगात्मक/परियोजना कार्य, लेखाचित्र/नमूना निर्माण, प्रतिवेदन र प्रस्तुतीकरण।</span>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="left-align"><strong><span class="t-en">Terminal Examinations</span><span class="t-ne block-sub">त्रैमासिक परीक्षा</span></strong></td>
+                <td class="marks-highlight">6</td>
+                <td class="left-align">
+                  <span class="t-en">Marks converted from First &amp; Second Terminal Examinations (3 + 3 marks).</span>
+                  <span class="t-ne block-sub">प्रथम र द्वितीय त्रैमासिक परीक्षाबाट प्राप्त अङ्कको रूपान्तरण (३ + ३ अङ्क)।</span>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="left-align">
+                  <span class="t-en">Total Internal Marks (External 75 + Internal 25 = 100)</span>
+                  <span class="t-ne inline-sep">जम्मा आन्तरिक अङ्क (बाह्य ७५ + आन्तरिक २५ = १००)</span>
+                </td>
+                <td class="marks-highlight">25</td>
+                <td class="left-align">
+                  <span class="t-en">Minimum 40% (10 marks) required in internal evaluation</span>
+                  <span class="t-ne block-sub">आन्तरिक मूल्याङ्कनमा न्यूनतम ४०% (१० अङ्क) आवश्यक</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EXAM WEIGHTAGE ==================== -->
+    <section id="analytics-panel" class="tab-panel">
+      <div class="spec-card">
+        <div class="spec-header">
+          <div>
+            <h3>
+              <span class="t-en">Exam Weightage Distribution Across 8 Content Areas</span>
+              <span class="t-ne block-sub">८ विषयक्षेत्र अनुसार परीक्षा अङ्कभार विश्लेषण</span>
+            </h3>
+            <p>
+              <span class="t-en">Compare teaching hours (128 hrs) and written exam marks (75 marks) to prioritize revision.</span>
+              <span class="t-ne block-sub">परीक्षा तयारीको प्राथमिकता निर्धारण गर्न कार्यघण्टा (१२८) र लिखित अङ्कभार (७५) को तुलना।</span>
+            </p>
+          </div>
+        </div>
+        <div class="domain-bars" id="analytics-bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        &copy; <span id="year"></span> <strong>SITIKHU LEARNING PORTAL</strong> &mdash;
+        <span class="t-en">Class 10 (SEE) Optional Mathematics (CDC 2078)</span>
+        <span class="t-ne inline-sep">कक्षा १० (SEE) ऐच्छिक गणित (पाठ्यक्रम २०७८)</span>
+      </p>
+      <p class="footer-credit">
+        Created, Authored &amp; Maintained by <span class="author-name">Nirmal Sitikhu</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const UNITS = [
+  {
+    "num": 1,
+    "numNe": "१",
+    "id": "algebra",
+    "color": "#ec4899",
+    "en": "Algebra",
+    "ne": "बीजगणित",
+    "hours": 28,
+    "kM": 2,
+    "uM": 4,
+    "aM": 7,
+    "hM": 4,
+    "tM": 17,
+    "topics": [
+      {
+        "en": "Composite Functions (f∘g) & Inverse Functions (f⁻¹)",
+        "ne": "संयुक्त फलन (f∘g) र व्युत्क्रम फलन (f⁻¹)"
+      },
+      {
+        "en": "Polynomials: Synthetic Division, Remainder Theorem & Factor Theorem",
+        "ne": "बहुपदीय अभिव्यञ्जक: संश्लेषणात्मक भाग, शेष साध्य र गुणनखण्ड साध्य"
+      },
+      {
+        "en": "Arithmetic & Geometric Series (Means & Sums)",
+        "ne": "समान्तरीय र गुणोत्तरीय श्रेणी (मध्यक र योगफल)"
+      },
+      {
+        "en": "Linear Programming (Feasible Region, Objective Function Optimization)",
+        "ne": "रैखिक योजना (सम्भाव्य क्षेत्र र उद्देश्य फलनको अधिकतम/न्यूनतम मान)"
+      },
+      {
+        "en": "Quadratic Equations & Graphical Solutions (Parabola & Line Intersection)",
+        "ne": "वर्ग समीकरण र लेखाचित्रबाट हल (पाराबोला र सरल रेखाको प्रतिच्छेदन)"
+      }
+    ],
+    "formulaEn": "Remainder Theorem, AP/GP & Vertex:",
+    "formulaNe": "शेष साध्य, श्रेणी र पाराबोला शीर्ष:",
+    "formula": "Remainder = f(a) when f(x) ÷ (x − a)\nAP: Sₙ = (n/2)[2a + (n−1)d]  |  GP: Sₙ = a(rⁿ − 1)/(r − 1)\nParabola y = ax² + bx + c: Vertex = (−b/2a, (4ac − b²)/4a)"
+  },
+  {
+    "num": 2,
+    "numNe": "२",
+    "id": "continuity",
+    "color": "#38bdf8",
+    "en": "Limit and Continuity",
+    "ne": "सीमा र निरन्तरता",
+    "hours": 8,
+    "kM": 1,
+    "uM": 1,
+    "aM": 2,
+    "hM": 0,
+    "tM": 4,
+    "topics": [
+      {
+        "en": "Left-Hand Limit (LHL) & Right-Hand Limit (RHL)",
+        "ne": "बायाँ सीमा (LHL) र दायाँ सीमा (RHL)"
+      },
+      {
+        "en": "Existence of Limit at a Point",
+        "ne": "कुनै बिन्दुमा सीमाको अस्तित्व"
+      },
+      {
+        "en": "Continuity & Discontinuity of a Function at a Point (Graphical & Algebraic)",
+        "ne": "कुनै बिन्दुमा फलनको निरन्तरता र अनिरन्तरता परीक्षण"
+      }
+    ],
+    "formulaEn": "Condition for Continuity at x = a:",
+    "formulaNe": "बिन्दु x = a मा निरन्तरताको अवस्था:",
+    "formula": "lim (x → a⁻) f(x) = lim (x → a⁺) f(x) = f(a)"
+  },
+  {
+    "num": 3,
+    "numNe": "३",
+    "id": "matrix",
+    "color": "#10b981",
+    "en": "Matrix",
+    "ne": "म्याट्रिक्स",
+    "hours": 12,
+    "kM": 1,
+    "uM": 2,
+    "aM": 2,
+    "hM": 2,
+    "tM": 7,
+    "topics": [
+      {
+        "en": "Determinant of 2×2 Matrix, Singular & Non-Singular Matrices",
+        "ne": "२×२ म्याट्रिक्सको डिटरमिनेन्ट, सिङ्गुलर र नन-सिङ्गुलर म्याट्रिक्स"
+      },
+      {
+        "en": "Adjoint & Inverse of a 2×2 Matrix (A⁻¹)",
+        "ne": "२×२ म्याट्रिक्सको एड्ज्वाइन्ट र व्युत्क्रम म्याट्रिक्स (A⁻¹)"
+      },
+      {
+        "en": "Solving Simultaneous Linear Equations by Matrix Method & Cramer's Rule",
+        "ne": "म्याट्रिक्स विधि र क्रेमरको नियमबाट युगपत् रैखिक समीकरण हल"
+      }
+    ],
+    "formulaEn": "Inverse Matrix & Cramer's Rule:",
+    "formulaNe": "व्युत्क्रम म्याट्रिक्स र क्रेमरको नियम:",
+    "formula": "A⁻¹ = (1 / |A|) · Adj(A)  where |A| = ad − bc ≠ 0\nMatrix Method: X = A⁻¹B  |  Cramer's Rule: x = Dₓ/D, y = Dᵧ/D"
+  },
+  {
+    "num": 4,
+    "numNe": "४",
+    "id": "coordinate",
+    "color": "#f59e0b",
+    "en": "Coordinate Geometry",
+    "ne": "निर्देशाङ्क ज्यामिति",
+    "hours": 20,
+    "kM": 2,
+    "uM": 3,
+    "aM": 5,
+    "hM": 2,
+    "tM": 12,
+    "topics": [
+      {
+        "en": "Angle Between Two Straight Lines (Parallel & Perpendicular Conditions)",
+        "ne": "दुई सरल रेखाहरूबीचको कोण (समानान्तर र लम्ब अवस्था)"
+      },
+      {
+        "en": "Pair of Straight Lines (Homogeneous Equation ax² + 2hxy + by² = 0)",
+        "ne": "जोडा सरल रेखाहरू (समघातीय समीकरण ax² + 2hxy + by² = 0)"
+      },
+      {
+        "en": "Equation of Circle (Centre-Radius, Diameter & General Form)",
+        "ne": "वृत्तको समीकरण (केन्द्र-अर्धव्यास, व्यास र सामान्य स्वरूप)"
+      }
+    ],
+    "formulaEn": "Angle, Pair of Lines & Circle:",
+    "formulaNe": "कोण, जोडा रेखा र वृत्तका सूत्रहरू:",
+    "formula": "tan θ = ±(m₁ − m₂)/(1 + m₁m₂)  |  Pair: tan θ = ±2√(h² − ab)/(a + b)\nCircle: (x − h)² + (y − k)² = r²  |  (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0"
+  },
+  {
+    "num": 5,
+    "numNe": "५",
+    "id": "trigonometry",
+    "color": "#a855f7",
+    "en": "Trigonometry",
+    "ne": "त्रिकोणमिति",
+    "hours": 28,
+    "kM": 2,
+    "uM": 4,
+    "aM": 7,
+    "hM": 4,
+    "tM": 17,
+    "topics": [
+      {
+        "en": "Multiple Angles (2A, 3A) & Sub-Multiple Angles (A/2, A/3)",
+        "ne": "अपवर्त्य कोण (2A, 3A) र उप-अपवर्त्य कोण (A/2, A/3)"
+      },
+      {
+        "en": "Transformation of Trigonometric Formulae (Product ↔ Sum/Difference)",
+        "ne": "त्रिकोणमितीय सूत्रहरूको रूपान्तरण (गुणन ↔ जोड/घटाउ)"
+      },
+      {
+        "en": "Conditional Trigonometric Identities (A + B + C = π)",
+        "ne": "सर्तसहितका त्रिकोणमितीय तत्समकहरू (A + B + C = π)"
+      },
+      {
+        "en": "Trigonometric Equations (0° ≤ θ ≤ 360°) & Height and Distance",
+        "ne": "त्रिकोणमितीय समीकरण र उचाइ तथा दूरी"
+      }
+    ],
+    "formulaEn": "Multiple Angles & Sum-to-Product:",
+    "formulaNe": "अपवर्त्य कोण र रूपान्तरण सूत्र:",
+    "formula": "sin2A = 2sinA cosA  |  cos2A = cos²A − sin²A = 1 − 2sin²A\nsinC + sinD = 2sin((C+D)/2) cos((C−D)/2)"
+  },
+  {
+    "num": 6,
+    "numNe": "६",
+    "id": "vector",
+    "color": "#06b6d4",
+    "en": "Vector",
+    "ne": "भेक्टर",
+    "hours": 10,
+    "kM": 1,
+    "uM": 1,
+    "aM": 2,
+    "hM": 2,
+    "tM": 6,
+    "topics": [
+      {
+        "en": "Scalar (Dot) Product of Two Vectors & Angle Between Vectors",
+        "ne": "दुई भेक्टरको अदिश (डट) गुणनफल र भेक्टरबीचको कोण"
+      },
+      {
+        "en": "Section Formula in Vector Form & Mid-Point Vector",
+        "ne": "भेक्टर रूपमा विभाजन सूत्र र मध्यबिन्दु भेक्टर"
+      },
+      {
+        "en": "Vector Geometry Theorems (Triangle Mid-Point, Parallelogram, Rhombus, Semi-Circle)",
+        "ne": "भेक्टर ज्यामितिका साध्यहरू (त्रिभुज, समानान्तर चतुर्भुज, अर्धवृत्त)"
+      }
+    ],
+    "formulaEn": "Dot Product & Section Vector:",
+    "formulaNe": "अदिश गुणनफल र विभाजन भेक्टर:",
+    "formula": "a⃗ · b⃗ = |a⃗||b⃗| cos θ = x₁x₂ + y₁y₂  |  a⃗ ⊥ b⃗ ⇔ a⃗ · b⃗ = 0\np⃗ = (m b⃗ + n a⃗) / (m + n)"
+  },
+  {
+    "num": 7,
+    "numNe": "७",
+    "id": "transformation",
+    "color": "#14b8a6",
+    "en": "Transformation",
+    "ne": "रूपान्तरण",
+    "hours": 12,
+    "kM": 2,
+    "uM": 2,
+    "aM": 3,
+    "hM": 0,
+    "tM": 7,
+    "topics": [
+      {
+        "en": "Combined Transformations (Composition of Reflections, Rotations, Translations, Enlargements)",
+        "ne": "संयुक्त रूपान्तरण (परावर्तन, परिक्रम, स्थानान्तरण र विस्तारणको संयोजन)"
+      },
+      {
+        "en": "Inversion Transformation with Respect to a Circle",
+        "ne": "वृत्तको सापेक्षमा प्रतिलोमन (Inversion) रूपान्तरण"
+      },
+      {
+        "en": "2×2 Matrix Representation of Geometric Transformations",
+        "ne": "ज्यामितीय रूपान्तरणको २×२ म्याट्रिक्स प्रस्तुतीकरण"
+      }
+    ],
+    "formulaEn": "Inversion & Matrix Transformation:",
+    "formulaNe": "प्रतिलोमन र म्याट्रिक्स रूपान्तरण:",
+    "formula": "Inversion in x²+y²=r²: P'(x', y') = (r²x/(x²+y²), r²y/(x²+y²))\nImage Matrix = [Transformation Matrix] × [Object Matrix]"
+  },
+  {
+    "num": 8,
+    "numNe": "८",
+    "id": "statistics",
+    "color": "#6366f1",
+    "en": "Statistics",
+    "ne": "तथ्याङ्कशास्त्र",
+    "hours": 10,
+    "kM": 1,
+    "uM": 1,
+    "aM": 2,
+    "hM": 1,
+    "tM": 5,
+    "topics": [
+      {
+        "en": "Quartile Deviation (QD) & Coefficient of QD (Continuous Series)",
+        "ne": "चतुर्थांश विचलन (QD) र गुणक (अविच्छिन्न श्रेणी)"
+      },
+      {
+        "en": "Mean Deviation (MD) from Mean & Median and Its Coefficient",
+        "ne": "मध्यक र मध्यिकाबाट मध्यक विचलन (MD) र गुणक"
+      },
+      {
+        "en": "Standard Deviation (SD), Variance & Coefficient of Variation (CV)",
+        "ne": "स्तरिक विचलन (SD), प्रसरण र विचलन गुणक (CV)"
+      }
+    ],
+    "formulaEn": "Dispersion & Coefficient of Variation:",
+    "formulaNe": "विचलन र विचलन गुणक सूत्रहरू:",
+    "formula": "MD = Σf|x − x̄| / N  |  SD (σ) = √[ (Σfx²/N) − (Σfx/N)² ]\nCV = (σ / x̄) × 100%"
+  }
+];
+
+    const state = {
+      lang: localStorage.getItem("sitikhu_lang") || "both",
+      theme: localStorage.getItem("sitikhu_theme") || "nebula",
+      areaFilter: "all",
+      search: "",
+      completed: new Set(JSON.parse(localStorage.getItem("sitikhu_c10_opt_completed") || "[]"))
+    };
+
+    function bi(en, ne, cls = "inline-sep") {
+      return `<span class="t-en">${en}</span><span class="t-ne ${cls}">${ne}</span>`;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("sitikhu_theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(d => {
+        d.classList.toggle("active", d.dataset.setTheme === theme);
+      });
+    }
+
+    function applyLang(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang === "ne" ? "ne" : "en");
+      localStorage.setItem("sitikhu_lang", lang);
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.setLang === lang);
+      });
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      localStorage.setItem("sitikhu_c10_opt_completed", JSON.stringify([...state.completed]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const done = state.completed.size;
+      const total = UNITS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("progress-stats").innerHTML =
+        `<span class="t-en">${done} / ${total} Units Completed (${pct}%)</span>` +
+        `<span class="t-ne inline-sep">${done} / ${total} एकाइ पूरा (${pct}%)</span>`;
+    }
+
+    function renderFilterPills() {
+      const wrap = document.getElementById("domain-filters");
+      const allActive = state.areaFilter === "all" ? "active" : "";
+      let html = `<button class="filter-pill ${allActive}" data-area="all">${bi("All 8 Units (75m)", "सबै ८ एकाइ (७५ अङ्क)")}</button>`;
+      UNITS.forEach(u => {
+        const act = state.areaFilter === u.id ? "active" : "";
+        html += `<button class="filter-pill ${act}" data-area="${u.id}">${bi(u.en, u.ne)} (${u.tM}m)</button>`;
+      });
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.areaFilter = btn.dataset.area;
+          renderFilterPills();
+          renderUnits();
+        });
+      });
+    }
+
+    function unitCardHTML(u) {
+      const isDone = state.completed.has(u.num);
+      const topicsHTML = u.topics.map(t =>
+        `<li>${bi(t.en, t.ne, "block-sub")}</li>`
+      ).join("");
+
+      return `
+        <article class="unit-card ${isDone ? "completed" : ""}" id="unit-${u.num}" style="--card-glow:${u.color};">
+          <div class="unit-head">
+            <div class="unit-badges">
+              <span class="unit-num">${bi("Unit " + u.num, "एकाइ " + u.numNe)}</span>
+              <span class="unit-domain-tag">${bi(u.hours + " hrs • " + u.tM + " Marks", u.hours + " कार्यघण्टा • " + u.tM + " अङ्क")}</span>
+            </div>
+            <label class="complete-toggle" title="Mark unit as studied">
+              <input type="checkbox" data-unit-check="${u.num}" ${isDone ? "checked" : ""} />
+              <span>${bi("Done", "पूरा")}</span>
+            </label>
+          </div>
+
+          <h3 class="unit-title">${bi(u.en, u.ne, "block-sub")}</h3>
+
+          <ul class="unit-topics">${topicsHTML}</ul>
+
+          <details class="unit-details">
+            <summary>
+              <span>⚡ ${bi("Key Formulas & Concepts", "मुख्य सूत्र र अवधारणा")}</span>
+              <span>▾</span>
+            </summary>
+            <div class="formula-box">
+              <strong>${bi(u.formulaEn, u.formulaNe)}</strong>
+              <code>${u.formula}</code>
+            </div>
+          </details>
+
+          <div class="unit-content-slot">
+            <!-- Add Unit ${u.num} (${u.en}) lessons, notes, or interactive simulations here -->
+            <strong>${bi("Content Slot:", "सामग्री स्थान:")}</strong>
+            ${bi("Ready for notes, worked examples & interactive simulations.", "नोट्स, उदाहरण र अभ्यासका लागि तयार।")}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderUnits() {
+      const container = document.getElementById("units-container");
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = UNITS.filter(u => {
+        if (state.areaFilter !== "all" && u.id !== state.areaFilter) return false;
+        if (!q) return true;
+        const haystack = [
+          "unit " + u.num, "एकाइ " + u.numNe,
+          u.en, u.ne, u.formula,
+          ...u.topics.map(t => t.en + " " + t.ne)
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="spec-card" style="grid-column:1/-1;text-align:center;">
+          ${bi("No matching units found. Try clearing your search or filter.", "कुनै एकाइ फेला परेन। कृपया खोज वा फिल्टर परिवर्तन गर्नुहोस्।")}
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(unitCardHTML).join("");
+
+      container.querySelectorAll("[data-unit-check]").forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          const id = Number(e.target.dataset.unitCheck);
+          if (e.target.checked) state.completed.add(id);
+          else state.completed.delete(id);
+          saveProgress();
+          const card = document.getElementById("unit-" + id);
+          if (card) card.classList.toggle("completed", e.target.checked);
+        });
+      });
+    }
+
+    function renderSpecGrid() {
+      const tbody = document.getElementById("spec-grid-body");
+      tbody.innerHTML = UNITS.map(u => `
+        <tr data-jump-area="${u.id}" title="Click to view ${u.en}">
+          <td>${u.num}</td>
+          <td class="left-align">
+            <strong style="color:${u.color};">${bi(u.en, u.ne)}</strong>
+          </td>
+          <td>${u.hours}</td>
+          <td>${u.kM}</td>
+          <td>${u.uM}</td>
+          <td>${u.aM}</td>
+          <td>${u.hM}</td>
+          <td class="marks-highlight">${u.tM}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr[data-jump-area]").forEach(row => {
+        row.addEventListener("click", () => {
+          state.areaFilter = row.dataset.jumpArea;
+          switchTab("units-panel");
+          renderFilterPills();
+          renderUnits();
+        });
+      });
+    }
+
+    function renderAnalytics() {
+      const container = document.getElementById("analytics-bars");
+      container.innerHTML = UNITS.map(u => {
+        const pct = ((u.tM / 75) * 100).toFixed(1);
+        return `
+          <div class="d-bar-row">
+            <div>
+              <strong>${u.num}. ${bi(u.en, u.ne)}</strong>
+              <div style="font-size:0.76rem;color:var(--text-muted);">${u.hours} hrs</div>
+            </div>
+            <div class="d-bar-track">
+              <div class="d-bar-fill" style="width:${pct}%; background:${u.color};"></div>
+            </div>
+            <div style="text-align:right;font-weight:700;font-size:0.86rem;">
+              <span style="color:${u.color};">${u.tM} / 75</span> (${pct}%)
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+    }
+
+    (function initClassPage() {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      applyTheme(state.theme);
+      applyLang(state.lang);
+
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.setLang));
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("unit-search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderUnits();
+      });
+
+      renderFilterPills();
+      renderUnits();
+      renderSpecGrid();
+      renderAnalytics();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

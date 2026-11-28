@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 8 Math | SITIKHU LEARNING PORTAL</title>
+
+  <!-- Google Fonts (Including Noto Sans Devanagari for Nepali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Portal Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Bilingual Toggle & Layout Enhancements */
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    h1, h2, h3, .unit-num, .area-badge {
+      font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      opacity: 0.72;
+      padding: 0.45rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: #6366f1;
+      color: #ffffff;
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .area-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: inherit;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #6366f1;
+    }
+
+    .area-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .unit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Language visibility rules */
+    html[data-lang="en"] .ne { display: none; }
+    html[data-lang="ne"] .en { display: none; }
+
+    html[data-lang="both"] .en { display: inline; }
+    html[data-lang="both"] .ne {
+      display: block;
+      font-size: 0.92em;
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+    html[data-lang="both"] .inline-sep .ne {
+      display: inline;
+      margin-top: 0;
+    }
+    html[data-lang="both"] .inline-sep .ne::before {
+      content: " | ";
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Animated Background Orbs -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="glass-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" style="text-decoration:none;color:inherit;" title="Return to Home">
+        <div class="brand-logo">S</div>
+        <div class="brand-text">
+          <h1>SITIKHU LEARNING PORTAL</h1>
+          <span>Mathematics &bull; Psychology &bull; Philosophy</span>
+        </div>
+      </a>
+
+      <!-- Multi-Design Theme Switcher -->
+      <div class="theme-switcher" role="group" aria-label="Theme Selector">
+        <span class="theme-label">Theme:</span>
+        <button class="theme-dot active" data-set-theme="nebula" title="Cosmic Nebula"></button>
+        <button class="theme-dot" data-set-theme="aurora" title="Aurora Frost"></button>
+        <button class="theme-dot" data-set-theme="sunset" title="Royal Sunset"></button>
+        <button class="theme-dot" data-set-theme="crystal" title="Crystal Light"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Breadcrumb & Back Navigation -->
+    <nav class="nav-bar" aria-label="Breadcrumb">
+      <a class="glass-btn back-btn" href="index.html#mathematics">
+        &larr; <span class="en">Back to Mathematics</span><span class="ne">गणितमा फर्कनुहोस्</span>
+      </a>
+      <div class="breadcrumbs">
+        <a class="crumb" href="index.html" style="text-decoration:none;color:inherit;">
+          <span class="en">Home</span><span class="ne">गृहपृष्ठ</span>
+        </a>
+        <span>/</span>
+        <a class="crumb" href="index.html#mathematics" style="text-decoration:none;color:inherit;">
+          <span class="en">Mathematics</span><span class="ne">गणित</span>
+        </a>
+        <span>/</span>
+        <span class="crumb current inline-sep">
+          <span class="en">Class 8 Math</span><span class="ne">कक्षा ८ गणित</span>
+        </span>
+      </div>
+    </nav>
+
+    <section class="app-view">
+      <div class="hero-header">
+        <div class="hero-badge inline-sep">
+          <span class="en">Basic Education Curriculum (2077) • CDC Nepal (2080 Edition)</span>
+          <span class="ne">आधारभूत शिक्षा पाठ्यक्रम (२०७७) • पाठ्यक्रम विकास केन्द्र (२०८०)</span>
+        </div>
+        <h2>
+          📘 <span class="en">Class 8 Compulsory Mathematics</span>
+          <span class="ne">कक्षा ८ अनिवार्य गणित</span>
+        </h2>
+        <p>
+          <span class="en">Strictly arranged according to the Basic Education Curriculum (Grades 6–8), 2077 and the official Government of Nepal CDC Textbook (21 Chapters across 6 Content Areas).</span>
+          <span class="ne">नेपाल सरकार पाठ्यक्रम विकास केन्द्र (CDC) द्वारा प्रकाशित आधारभूत शिक्षा पाठ्यक्रम (कक्षा ६–८), २०७७ तथा आधिकारिक पाठ्यपुस्तक (६ विषयक्षेत्र र २१ पाठहरू) अनुसार क्रमबद्ध गरिएको।</span>
+        </p>
+
+        <!-- Language & Curriculum Area Controls -->
+        <div class="controls-bar">
+          <div class="lang-switcher" role="group" aria-label="Language Selector">
+            <button class="lang-btn active" data-set-lang="both">Both (EN / ने)</button>
+            <button class="lang-btn" data-set-lang="en">English</button>
+            <button class="lang-btn" data-set-lang="ne">नेपाली</button>
+          </div>
+
+          <div class="area-filter" role="group" aria-label="Curriculum Area Filter">
+            <button class="filter-pill active" data-filter="all">
+              <span class="en">All (21)</span><span class="ne">सबै (२१)</span>
+            </button>
+            <button class="filter-pill" data-filter="sets">
+              <span class="en">Sets</span><span class="ne">समूह</span>
+            </button>
+            <button class="filter-pill" data-filter="arithmetic">
+              <span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span>
+            </button>
+            <button class="filter-pill" data-filter="mensuration">
+              <span class="en">Mensuration</span><span class="ne">क्षेत्रमिति</span>
+            </button>
+            <button class="filter-pill" data-filter="algebra">
+              <span class="en">Algebra</span><span class="ne">बीजगणित</span>
+            </button>
+            <button class="filter-pill" data-filter="geometry">
+              <span class="en">Geometry</span><span class="ne">ज्यामिति</span>
+            </button>
+            <button class="filter-pill" data-filter="statistics">
+              <span class="en">Statistics</span><span class="ne">तथ्याङ्कशास्त्र</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="units-grid">
+        <!-- ==================== LESSON 1: Sets ==================== -->
+        <article class="unit-card" id="lesson-1" data-area="sets" style="--card-glow: #6366f1;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 1</span><span class="ne">पाठ १</span></span>
+            <span class="area-badge inline-sep"><span class="en">Sets</span><span class="ne">समूह</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Sets</span>
+            <span class="ne">समूह</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Review &amp; Representation of Sets</span><span class="ne">समूहको पुनरवलोकन र जनाउने तरिका</span></li>
+            <li><span class="en">Disjoint &amp; Overlapping Sets</span><span class="ne">अलग्गिएका र खप्टिएका समूह</span></li>
+            <li><span class="en">Subsets (Proper &amp; Improper) and Universal Set</span><span class="ne">उपसमूह (उपयुक्त र अनुपयुक्त) र सर्वव्यापक समूह</span></li>
+            <li><span class="en">Venn Diagrams</span><span class="ne">भेन् चित्र</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 2: Whole Numbers ==================== -->
+        <article class="unit-card" id="lesson-2" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 2</span><span class="ne">पाठ २</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Whole Numbers</span>
+            <span class="ne">पूर्णसङ्ख्या</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Number Systems in Different Bases (Decimal, Binary &amp; Quinary)</span><span class="ne">विभिन्न आधारका सङ्ख्या पद्धति (दशमलव, दुईआधार र पञ्चआधार)</span></li>
+            <li><span class="en">Conversion Between Base-10, Base-2, and Base-5</span><span class="ne">दशमलव, दुईआधार र पञ्चआधार सङ्ख्याको रूपान्तरण</span></li>
+            <li><span class="en">Scientific Notation of Numbers</span><span class="ne">सङ्ख्याको वैज्ञानिक सङ्केत</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 3: Rational and Irrational Numbers ==================== -->
+        <article class="unit-card" id="lesson-3" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 3</span><span class="ne">पाठ ३</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Rational and Irrational Numbers</span>
+            <span class="ne">आनुपातिक र अनानुपातिक सङ्ख्या</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Real Number System</span><span class="ne">वास्तविक सङ्ख्या प्रणाली</span></li>
+            <li><span class="en">Terminating &amp; Non-terminating Recurring Decimals</span><span class="ne">अन्त्य हुने र अन्त्य नहुने आवर्ती दशमलव</span></li>
+            <li><span class="en">Identification &amp; Comparison of Rational and Irrational Numbers</span><span class="ne">आनुपातिक र अनानुपातिक सङ्ख्याको पहिचान र तुलना</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 4: Ratio and Proportion ==================== -->
+        <article class="unit-card" id="lesson-4" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 4</span><span class="ne">पाठ ४</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Ratio and Proportion</span>
+            <span class="ne">अनुपात र समानुपात</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Ratio &amp; Properties of Proportion</span><span class="ne">अनुपात र समानुपातका गुणहरू</span></li>
+            <li><span class="en">Direct &amp; Indirect Proportion (Variation)</span><span class="ne">प्रत्यक्ष र अप्रत्यक्ष समानुपात</span></li>
+            <li><span class="en">Practical Word Problems on Ratio &amp; Proportion</span><span class="ne">अनुपात र समानुपातसम्बन्धी व्यावहारिक समस्या</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 5: Profit and Loss ==================== -->
+        <article class="unit-card" id="lesson-5" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 5</span><span class="ne">पाठ ५</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Profit and Loss</span>
+            <span class="ne">नाफा र नोक्सान</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Cost Price, Selling Price, Profit &amp; Loss Percentage</span><span class="ne">क्रय मूल्य, विक्रय मूल्य, नाफा र नोक्सान प्रतिशत</span></li>
+            <li><span class="en">Marked Price &amp; Discount</span><span class="ne">अङ्कित मूल्य र छुट</span></li>
+            <li><span class="en">Introduction to Value Added Tax (VAT)</span><span class="ne">मूल्य अभिवृद्धि कर (भ्याट) को परिचय</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 6: Unitary Method ==================== -->
+        <article class="unit-card" id="lesson-6" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 6</span><span class="ne">पाठ ६</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Unitary Method</span>
+            <span class="ne">ऐकिक नियम</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Direct &amp; Indirect Variation in Unitary Method</span><span class="ne">ऐकिक नियममा प्रत्यक्ष र अप्रत्यक्ष विचरण</span></li>
+            <li><span class="en">Time and Work Problems</span><span class="ne">समय र कामसम्बन्धी समस्याहरू</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 7: Simple Interest ==================== -->
+        <article class="unit-card" id="lesson-7" data-area="arithmetic" style="--card-glow: #0ea5e9;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 7</span><span class="ne">पाठ ७</span></span>
+            <span class="area-badge inline-sep"><span class="en">Arithmetic</span><span class="ne">अङ्कगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Simple Interest</span>
+            <span class="ne">साधारण ब्याज</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Principal, Time, Rate, Interest &amp; Amount</span><span class="ne">साँवा, समय, ब्याजदर, ब्याज र मिश्रधन</span></li>
+            <li><span class="en">Simple Interest Formula &amp; Daily-Life Banking Problems</span><span class="ne">साधारण ब्याजको सूत्र र व्यावहारिक समस्याहरू</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 8: Area and Volume ==================== -->
+        <article class="unit-card" id="lesson-8" data-area="mensuration" style="--card-glow: #10b981;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 8</span><span class="ne">पाठ ८</span></span>
+            <span class="area-badge inline-sep"><span class="en">Mensuration</span><span class="ne">क्षेत्रमिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Area and Volume</span>
+            <span class="ne">क्षेत्रफल र आयतन</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Perimeter &amp; Area of Plane Figures (Triangle, Quadrilateral, Circle)</span><span class="ne">समतलीय आकृतिहरूको परिमिति र क्षेत्रफल (त्रिभुज, चतुर्भुज, वृत्त)</span></li>
+            <li><span class="en">Surface Area &amp; Volume of Cube and Cuboid</span><span class="ne">घन र षड्मुखाको सतहको क्षेत्रफल र आयतन</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 9: Indices ==================== -->
+        <article class="unit-card" id="lesson-9" data-area="algebra" style="--card-glow: #f59e0b;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 9</span><span class="ne">पाठ ९</span></span>
+            <span class="area-badge inline-sep"><span class="en">Algebra</span><span class="ne">बीजगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Indices</span>
+            <span class="ne">घाताङ्क</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Laws of Indices (Product, Quotient, Power, Zero &amp; Negative)</span><span class="ne">घाताङ्कका नियमहरू (गुणन, भाग, घात, शून्य र ऋणात्मक)</span></li>
+            <li><span class="en">Simplification of Exponential Expressions</span><span class="ne">घाताङ्कीय अभिव्यञ्जकहरूको सरलीकरण</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 10: Algebraic Expressions ==================== -->
+        <article class="unit-card" id="lesson-10" data-area="algebra" style="--card-glow: #f59e0b;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 10</span><span class="ne">पाठ १०</span></span>
+            <span class="area-badge inline-sep"><span class="en">Algebra</span><span class="ne">बीजगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Algebraic Expressions</span>
+            <span class="ne">बीजीय अभिव्यञ्जक</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Factorization of Algebraic Expressions</span><span class="ne">बीजीय अभिव्यञ्जकहरूको खण्डीकरण</span></li>
+            <li><span class="en">Highest Common Factor (HCF)</span><span class="ne">महत्तम समापवर्तक (म.स.)</span></li>
+            <li><span class="en">Lowest Common Multiple (LCM)</span><span class="ne">लघुत्तम समापवर्त्य (ल.स.)</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 11: Algebraic Fractions ==================== -->
+        <article class="unit-card" id="lesson-11" data-area="algebra" style="--card-glow: #f59e0b;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 11</span><span class="ne">पाठ ११</span></span>
+            <span class="area-badge inline-sep"><span class="en">Algebra</span><span class="ne">बीजगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Algebraic Fractions</span>
+            <span class="ne">बीजीय भिन्न</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Reduction of Algebraic Fractions to Lowest Terms</span><span class="ne">बीजीय भिन्नलाई न्यूनतम रूपमा रूपान्तरण</span></li>
+            <li><span class="en">Addition &amp; Subtraction of Algebraic Fractions</span><span class="ne">बीजीय भिन्नको जोड र घटाउ</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 12: Equations, Inequalities and Graphs ==================== -->
+        <article class="unit-card" id="lesson-12" data-area="algebra" style="--card-glow: #f59e0b;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 12</span><span class="ne">पाठ १२</span></span>
+            <span class="area-badge inline-sep"><span class="en">Algebra</span><span class="ne">बीजगणित</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Equations, Inequalities and Graphs</span>
+            <span class="ne">समीकरण, असमानता र ग्राफ</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Simultaneous Linear Equations in Two Variables</span><span class="ne">दुई चलराशि भएका युगपत रेखीय समीकरण</span></li>
+            <li><span class="en">Linear Inequalities &amp; Number Line Representation</span><span class="ne">रेखीय असमानता र सङ्ख्या रेखामा प्रदर्शन</span></li>
+            <li><span class="en">Graphs of Linear Equations</span><span class="ne">रेखीय समीकरणको लेखाचित्र (ग्राफ)</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 13: Lines and Angles ==================== -->
+        <article class="unit-card" id="lesson-13" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 13</span><span class="ne">पाठ १३</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Lines and Angles</span>
+            <span class="ne">रेखा र कोणहरू</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Pairs of Angles (Adjacent, Vertically Opposite, Complementary, Supplementary)</span><span class="ne">कोणका जोडीहरू (आसन्न, शीर्षाभिमुख, पूरक र परिपूरक कोण)</span></li>
+            <li><span class="en">Parallel Lines &amp; Transversal (Alternate, Corresponding &amp; Co-interior Angles)</span><span class="ne">समानान्तर रेखा र छेदक (एकान्तर, सङ्गत र क्रमागत भित्री कोणहरू)</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 14: Plane Figures ==================== -->
+        <article class="unit-card" id="lesson-14" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 14</span><span class="ne">पाठ १४</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Plane Figures</span>
+            <span class="ne">समतलीय आकृति</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Experimental Verification of Properties of Triangles</span><span class="ne">त्रिभुजका गुणहरूको प्रयोगात्मक परीक्षण</span></li>
+            <li><span class="en">Properties of Quadrilaterals (Parallelogram, Rectangle, Rhombus, Square, Trapezium)</span><span class="ne">चतुर्भुजका गुणहरू (समानान्तर चतुर्भुज, आयत, समबाहु चतुर्भुज, वर्ग, समलम्ब चतुर्भुज)</span></li>
+            <li><span class="en">Polygons &amp; Sum of Interior/Exterior Angles</span><span class="ne">बहुभुज र भित्री/बाहिरी कोणहरूको योगफल</span></li>
+            <li><span class="en">Circle &amp; Its Parts</span><span class="ne">वृत्त र यसका भागहरू</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 15: Congruent and Similar Figures ==================== -->
+        <article class="unit-card" id="lesson-15" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 15</span><span class="ne">पाठ १५</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Congruent and Similar Figures</span>
+            <span class="ne">अनुरूप तथा समरूप आकृति</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Conditions of Congruency of Triangles (SSS, SAS, ASA, AAS, RHS)</span><span class="ne">त्रिभुज अनुरूप हुने अवस्थाहरू (भु.भु.भु., भु.को.भु., को.भु.को., को.को.भु., स.क.भु.)</span></li>
+            <li><span class="en">Similar Triangles &amp; Properties of Similarity</span><span class="ne">समरूप त्रिभुज र समरूपताका गुणहरू</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 16: Solid Objects ==================== -->
+        <article class="unit-card" id="lesson-16" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 16</span><span class="ne">पाठ १६</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Solid Objects</span>
+            <span class="ne">ठोस वस्तुहरू</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Faces, Edges &amp; Vertices of 3D Solids (Euler's Formula)</span><span class="ne">ठोस वस्तुका सतह, किनारा र शीर्षबिन्दु (युलरको सूत्र)</span></li>
+            <li><span class="en">Nets of Cube, Cuboid, Prism, Pyramid, Cylinder &amp; Cone</span><span class="ne">घन, षड्मुखा, प्रिज्म, पिरामिड, बेलना र सोलीका जाली (Nets)</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 17: Coordinates ==================== -->
+        <article class="unit-card" id="lesson-17" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 17</span><span class="ne">पाठ १७</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Coordinates</span>
+            <span class="ne">निर्देशाङ्क</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Cartesian Plane, Quadrants &amp; Plotting Points</span><span class="ne">कार्टेसियन तल, चतुर्थांश र बिन्दु अङ्कन</span></li>
+            <li><span class="en">Distance Between Two Points (Pythagoras &amp; Distance Formula)</span><span class="ne">दुई बिन्दुबिचको दुरी (पाइथागोरस र दुरी सूत्र)</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 18: Symmetry and Tessellation ==================== -->
+        <article class="unit-card" id="lesson-18" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 18</span><span class="ne">पाठ १८</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Symmetry and Tessellation</span>
+            <span class="ne">सममिति र टेसेलेसन</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Line Symmetry &amp; Rotational Symmetry</span><span class="ne">रेखीय सममिति र परिभ्रमण सममिति</span></li>
+            <li><span class="en">Regular &amp; Semi-Regular Tessellations</span><span class="ne">नियमित र अर्धनियमित टेसेलेसन</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 19: Transformation ==================== -->
+        <article class="unit-card" id="lesson-19" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 19</span><span class="ne">पाठ १९</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Transformation</span>
+            <span class="ne">स्थानान्तरण</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Reflection (Across x-axis, y-axis &amp; Lines)</span><span class="ne">परावर्तन (x-अक्ष, y-अक्ष र रेखामा)</span></li>
+            <li><span class="en">Rotation (+90°, -90°, 180° about Origin)</span><span class="ne">परिक्रमण (उद्गमबिन्दुको वरिपरि +९०°, -९०°, १८०°)</span></li>
+            <li><span class="en">Translation using Translation Vector</span><span class="ne">विस्थापन भेक्टर प्रयोग गरी विस्थापन</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 20: Bearing and Scale Drawing ==================== -->
+        <article class="unit-card" id="lesson-20" data-area="geometry" style="--card-glow: #ec4899;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 20</span><span class="ne">पाठ २०</span></span>
+            <span class="area-badge inline-sep"><span class="en">Geometry</span><span class="ne">ज्यामिति</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Bearing and Scale Drawing</span>
+            <span class="ne">दिशा, स्थिति र स्केल ड्रइङ</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Compass Directions &amp; Three-Figure Bearing</span><span class="ne">कम्पास दिशा र तीन अङ्कको बियरिङ</span></li>
+            <li><span class="en">Scale Drawing &amp; Map Reading</span><span class="ne">स्केल ड्रइङ र नक्सा अध्ययन</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+
+        <!-- ==================== LESSON 21: Statistics ==================== -->
+        <article class="unit-card" id="lesson-21" data-area="statistics" style="--card-glow: #8b5cf6;">
+          <div class="unit-head">
+            <span class="unit-num inline-sep"><span class="en">Lesson 21</span><span class="ne">पाठ २१</span></span>
+            <span class="area-badge inline-sep"><span class="en">Statistics</span><span class="ne">तथ्याङ्कशास्त्र</span></span>
+          </div>
+          <h3 class="unit-title">
+            <span class="en">Statistics</span>
+            <span class="ne">तथ्याङ्कशास्त्र</span>
+          </h3>
+          <ul class="unit-topics">
+            <li><span class="en">Frequency Distribution Table (Cumulative Frequency)</span><span class="ne">बारम्बारता तालिका (सञ्चित बारम्बारता)</span></li>
+            <li><span class="en">Line Graph &amp; Pie Chart</span><span class="ne">रेखाचित्र र वृत्तचित्र (Pie Chart)</span></li>
+            <li><span class="en">Measures of Central Tendency: Mean, Median &amp; Mode</span><span class="ne">केन्द्रीय प्रवृत्तिका मापकहरू: मध्यक, मध्यिका र रीत</span></li>
+          </ul>
+          <div class="unit-content-slot">
+            <strong class="en">Content Slot:</strong><strong class="ne">पाठ्य सामग्री:</strong>
+            <span class="en">Ready for notes, examples, and interactive simulations.</span>
+            <span class="ne">नोट, उदाहरण र अन्तरक्रियात्मक अभ्यासका लागि तयार।</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        &copy; <span id="year"></span> <strong>SITIKHU LEARNING PORTAL</strong> &mdash;
+        <span class="inline-sep"><span class="en">Class 8 Math</span><span class="ne">कक्षा ८ गणित</span></span>
+      </p>
+      <p class="footer-credit">
+        Created, Authored &amp; Maintained by <span class="author-name">Nirmal Sitikhu</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Sync theme, bilingual mode, and curriculum area filter
+    (function initClassPage() {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // 1. Theme Sync
+      const savedTheme = localStorage.getItem("sitikhu_theme") || "nebula";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const dots = document.querySelectorAll(".theme-dot");
+      dots.forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.setTheme === savedTheme);
+        dot.addEventListener("click", () => {
+          const theme = dot.dataset.setTheme;
+          document.documentElement.setAttribute("data-theme", theme);
+          localStorage.setItem("sitikhu_theme", theme);
+          dots.forEach((d) => d.classList.toggle("active", d === dot));
+        });
+      });
+
+      // 2. Bilingual Mode Sync (Both / English / Nepali)
+      const savedLang = localStorage.getItem("sitikhu_lang") || "both";
+      document.documentElement.setAttribute("data-lang", savedLang);
+
+      const langBtns = document.querySelectorAll(".lang-btn");
+      langBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setLang === savedLang);
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.setLang;
+          document.documentElement.setAttribute("data-lang", lang);
+          localStorage.setItem("sitikhu_lang", lang);
+          langBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      // 3. Content Area Filter (CDC Basic Education Curriculum 2077 Areas)
+      const filterPills = document.querySelectorAll(".filter-pill");
+      const cards = document.querySelectorAll(".unit-card");
+      filterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const filter = pill.dataset.filter;
+          filterPills.forEach((p) => p.classList.toggle("active", p === pill));
+          cards.forEach((card) => {
+            card.style.display = (filter === "all" || card.dataset.area === filter) ? "" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
